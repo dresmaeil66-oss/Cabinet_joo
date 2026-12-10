@@ -1,0 +1,2548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کابینت جو | طراحی و اجرای کابینت مدرن و اصیل ایرانی</title>
+    
+    <!-- فونت استاندارد فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- آیکون‌های Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F2',
+                        walnut: {
+                            50: '#FBF9F7',
+                            100: '#F4EFEA',
+                            200: '#E5DCD3',
+                            300: '#D1C0B0',
+                            400: '#B69D87',
+                            500: '#9B7D63',
+                            600: '#7D624C',
+                            700: '#614B3A',
+                            800: '#463529',
+                            900: '#2E221A',
+                            950: '#1C140F',
+                        },
+                        turquoise: {
+                            50: '#F0F9F9',
+                            100: '#D6EFEF',
+                            500: '#14919B',
+                            600: '#0D7377',
+                            700: '#0A5A5D',
+                            800: '#08474A',
+                        },
+                        saffron: {
+                            400: '#E0B84C',
+                            500: '#C59B27',
+                            600: '#A67F1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-primary: #0D7377;
+            --color-secondary: #2E221A;
+            --color-accent: #C59B27;
+            --color-bg: #FAF7F2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--color-bg);
+            color: #2E221A;
+            overflow-x: hidden;
+        }
+
+        /* کلاس‌های پویا برای تم قابل تغییر از پنل ادمین */
+        .bg-theme-primary { background-color: var(--color-primary) !important; }
+        .text-theme-primary { color: var(--color-primary) !important; }
+        .border-theme-primary { border-color: var(--color-primary) !important; }
+        .bg-theme-secondary { background-color: var(--color-secondary) !important; }
+        .text-theme-secondary { color: var(--color-secondary) !important; }
+        .bg-theme-accent { background-color: var(--color-accent) !important; }
+        .text-theme-accent { color: var(--color-accent) !important; }
+
+        /* نقوش هندسی گره‌چینی ایرانی در پس‌زمینه */
+        .persian-pattern {
+            background-color: var(--color-bg);
+            background-image: radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(13, 115, 119, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* قاب قوس‌دار الهام گرفته از طاق ایرانی */
+        .persian-arch {
+            border-radius: 180px 180px 28px 28px;
+        }
+        @media (max-width: 640px) {
+            .persian-arch {
+                border-radius: 120px 120px 24px 24px;
+            }
+        }
+
+        /* هایلایت حالت ویرایش زنده ادمین */
+        body.live-edit-active [data-editable] {
+            outline: 2px dashed #C59B27;
+            outline-offset: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        body.live-edit-active [data-editable]:hover {
+            background-color: rgba(197, 155, 39, 0.12);
+            outline-color: #0D7377;
+        }
+
+        /* استایل اسلایدر قبل و بعد */
+        .ba-container {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+
+        /* انیمیشن تغییر رنگ نرم در شبیه‌ساز */
+        .svg-cab-part, .svg-counter-part {
+            transition: fill 0.35s ease;
+        }
+
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFEA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B69D87;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7D624C;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-turquoise-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- نوار ابزار شناور ادمین (فقط پس از ورود ادمین نمایش داده می‌شود) -->
+    <!-- ===================================================================== -->
+    <div id="adminFloatingBar" class="hidden sticky top-0 z-50 bg-walnut-950 text-white border-b border-saffron-500/40 px-4 py-2.5 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-bold text-saffron-400">حالت مدیریت «کابینت جو»</span>
+                <span id="liveEditBadge" class="hidden text-[11px] bg-saffron-500 text-walnut-950 font-extrabold px-2.5 py-0.5 rounded-full">ویرایش زنده متن فعال است</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleLiveEditMode()" id="toggleLiveEditBtn" class="flex items-center gap-1.5 text-xs font-bold bg-walnut-800 hover:bg-walnut-700 border border-walnut-600 px-3 py-1.5 rounded-xl transition">
+                    <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-saffron-400"></i>
+                    <span>ویرایش زنده روی صفحه</span>
+                </button>
+                <button onclick="openAdminDrawer()" class="flex items-center gap-1.5 text-xs font-bold bg-theme-primary hover:opacity-95 px-3.5 py-1.5 rounded-xl shadow transition">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                    <span>داشبورد جامع مدیریت</span>
+                    <span id="headerUnreadBadge" class="hidden bg-red-500 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+                </button>
+                <button onclick="logoutAdmin()" class="flex items-center gap-1 text-xs font-medium text-walnut-300 hover:text-red-400 px-2.5 py-1.5 rounded-xl transition" title="خروج از پنل">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">خروج</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- هدر اصلی و منوی ناوبری -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-walnut-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- لوگو و نام برند -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-theme-secondary flex items-center justify-center shadow-md border border-saffron-500/40 group-hover:scale-105 transition">
+                        <!-- لوگوی SVG اختصاصی گره‌چینی ایرانی + کابینت -->
+                        <svg class="w-6 h-6 text-saffron-400" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 7L23 11V21L16 25L9 21V11L16 7Z" stroke="#14919B" stroke-width="1.8"/>
+                            <line x1="16" y1="2" x2="16" y2="30" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span id="headerBrandName" data-editable="site.name" class="block text-lg sm:text-xl font-black text-theme-secondary tracking-tight">کابینت جو</span>
+                        <span id="headerBrandTagline" data-editable="site.tagline" class="block text-[11px] text-walnut-600 font-medium">معماری آشپزخانه مدرن و ایرانی</span>
+                    </div>
+                </a>
+
+                <!-- منوی دسکتاپ -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-walnut-800">
+                    <a href="#portfolio" class="hover:text-theme-primary transition py-2">نمونه کارها</a>
+                    <a href="#styles" class="hover:text-theme-primary transition py-2">سبک‌های اجرا</a>
+                    <a href="#visualizer" class="hover:text-theme-primary transition py-2">تست رنگ و متریال</a>
+                    <a href="#before-after" class="hover:text-theme-primary transition py-2">قبل و بعد</a>
+                    <a href="#calculator" class="hover:text-theme-primary transition py-2 flex items-center gap-1 text-theme-primary">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        <span>استعلام قیمت</span>
+                    </a>
+                    <a href="#faq" class="hover:text-theme-primary transition py-2">سوالات متداول</a>
+                    <a href="#contact" class="hover:text-theme-primary transition py-2">تماس با ما</a>
+                </nav>
+
+                <!-- دکمه‌های سمت چپ هدر (دکمه ادمین مینیمال و ظریف) -->
+                <div class="flex items-center gap-2">
+                    <a href="#calculator" class="hidden sm:inline-flex items-center gap-1.5 bg-theme-primary hover:opacity-95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+                        <span>محاسبه قیمت</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+                    
+                    <!-- آیکون مینیمال ورود ادمین -->
+                    <button onclick="handleAdminTrigger()" id="minimalAdminBtn" class="relative group w-9 h-9 rounded-xl bg-walnut-100/70 hover:bg-walnut-200/80 text-walnut-500 hover:text-theme-primary border border-walnut-200/70 flex items-center justify-center transition" title="مدیریت سایت (میانبر: Alt+A)">
+                        <i id="minimalAdminIcon" data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span id="minimalAdminDot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+                    </button>
+
+                    <!-- دکمه منوی موبایل -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 rounded-xl bg-walnut-100 text-walnut-900 flex items-center justify-center hover:bg-walnut-200 transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- منوی کشویی موبایل -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-walnut-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">نمونه کارها</a>
+            <a href="#styles" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">سبک‌های اجرا</a>
+            <a href="#visualizer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">شبیه‌ساز زنده رنگ</a>
+            <a href="#before-after" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">مقایسه قبل و بعد</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-turquoise-50 text-theme-primary font-extrabold text-sm">محاسبه آنلاین قیمت</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">سوالات متداول</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-walnut-100 font-bold text-sm text-walnut-900">تماس و مشاوره</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- بخش اول: هیرو (Hero Section) -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative persian-pattern pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- ستون متن -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-white/90 border border-saffron-500/40 px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-theme-accent"></span>
+                        <span id="heroBadge" data-editable="hero.badge" class="text-xs sm:text-sm font-bold text-walnut-800">تلفیق هنر گره‌چینی ایرانی و طراحی مینیمال روز</span>
+                    </div>
+
+                    <h1 id="heroTitle" data-editable="hero.title" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-theme-secondary leading-[1.25]">
+                        خلق آشپزخانه‌ای اصیل، گرم و ماندگار برای خانه ایرانی
+                    </h1>
+
+                    <p id="heroSubtitle" data-editable="hero.subtitle" class="text-sm sm:text-base lg:text-lg text-walnut-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        در «کابینت جو»، ما فراتر از ساخت کابینت عمل می‌کنیم؛ با بهره‌گیری از چوب‌های طبیعی، یراق‌آلات تراز اول اروپایی و ظرافت‌های معماری ایرانی، قلب خانه شما را طراحی و اجرا می‌کنیم.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-theme-secondary hover:opacity-95 text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg transition">
+                            <i data-lucide="layout-grid" class="w-5 h-5 text-saffron-400"></i>
+                            <span>مشاهده نمونه کارها</span>
+                        </a>
+                        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-walnut-50 text-theme-primary border-2 border-theme-primary font-bold px-7 py-3.5 rounded-2xl transition">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            <span>استعلام قیمت آنلاین</span>
+                        </a>
+                    </div>
+
+                    <!-- آمار کلیدی -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-walnut-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div id="statProjects" data-editable="hero.stat1Num" class="text-2xl sm:text-3xl font-black text-theme-primary">+۴۸۰</div>
+                            <div id="statProjectsLabel" data-editable="hero.stat1Label" class="text-xs text-walnut-600 font-semibold mt-0.5">پروژه موفق اجرا شده</div>
+                        </div>
+                        <div>
+                            <div id="statYears" data-editable="hero.stat2Num" class="text-2xl sm:text-3xl font-black text-theme-secondary">۱۴ سال</div>
+                            <div id="statYearsLabel" data-editable="hero.stat2Label" class="text-xs text-walnut-600 font-semibold mt-0.5">تجربه تخصصی طراحی</div>
+                        </div>
+                        <div>
+                            <div id="statWarranty" data-editable="hero.stat3Num" class="text-2xl sm:text-3xl font-black text-theme-accent">۵ سال</div>
+                            <div id="statWarrantyLabel" data-editable="hero.stat3Label" class="text-xs text-walnut-600 font-semibold mt-0.5">ضمانت کتبی یراق و بدنه</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ستون تصویر شاخص با قاب قوس‌دار ایرانی -->
+                <div class="lg:col-span-6">
+                    <div class="relative max-w-lg mx-auto">
+                        <!-- حاشیه تزئینی طلایی -->
+                        <div class="absolute -inset-3 border-2 border-saffron-500/40 persian-arch pointer-events-none"></div>
+                        
+                        <div class="relative persian-arch overflow-hidden shadow-2xl border-4 border-white bg-walnut-200 aspect-[4/4.3]">
+                            <img id="heroMainImage" 
+                                 src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" 
+                                 onerror="this.src='https://placehold.co/800x860/3E2723/FAF7F2?text=Cabinet+Joo'"
+                                 alt="کابینت مدرن و اصیل ایرانی" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-walnut-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 right-5 left-5 flex items-center justify-between text-white">
+                                <div>
+                                    <span class="text-[11px] bg-theme-primary px-3 py-1 rounded-full font-bold">طراحی اختصاصی سه‌بعدی</span>
+                                    <p class="text-sm font-bold mt-1.5">بازدید و اندازه‌گیری رایگان در محل</p>
+                                </div>
+                                <a href="#contact" class="w-11 h-11 rounded-2xl bg-saffron-500 hover:bg-saffron-400 text-walnut-950 flex items-center justify-center shadow-lg transition">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش دوم: سبک‌های تخصصی اجرا -->
+    <!-- ===================================================================== -->
+    <section id="styles" class="py-16 sm:py-20 bg-white border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">تنوع در طراحی و متریال</span>
+                <h2 id="stylesHeading" data-editable="sections.stylesTitle" class="text-2xl sm:text-4xl font-black text-theme-secondary mt-3">سبک‌های تخصصی کابینت جو</h2>
+                <p id="stylesSubheading" data-editable="sections.stylesSubtitle" class="text-sm sm:text-base text-walnut-600 mt-2">متناسب با متراژ فضا، نورگیری و سلیقه معماری منزل شما</p>
+            </div>
+
+            <div id="stylesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- رندر پویا با JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش سوم: گالری نمونه کارها با فیلتر -->
+    <!-- ===================================================================== -->
+    <section id="portfolio" class="py-16 sm:py-20 persian-pattern border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold text-theme-accent bg-saffron-500/15 px-3.5 py-1.5 rounded-full">گالری پروژه‌های اجرا شده</span>
+                    <h2 id="portfolioHeading" data-editable="sections.portfolioTitle" class="text-2xl sm:text-4xl font-black text-theme-secondary mt-3">نمونه کارهای منتخب کابینت جو</h2>
+                </div>
+
+                <!-- دکمه‌های فیلتر دسته‌بندی -->
+                <div id="portfolioFilters" class="flex flex-wrap gap-2">
+                    <!-- رندر پویا با JS -->
+                </div>
+            </div>
+
+            <!-- گرید نمونه کارها -->
+            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- رندر پویا با JS -->
+            </div>
+
+            <div id="emptyPortfolioBox" class="hidden text-center py-16 bg-white rounded-3xl border border-walnut-200 mt-6">
+                <i data-lucide="folder-open" class="w-12 h-12 text-walnut-400 mx-auto mb-3"></i>
+                <p class="font-bold text-walnut-700">هیچ نمونه کاری در این دسته‌بندی یافت نشد.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش چهارم: شبیه‌ساز زنده رنگ و متریال آشپزخانه (Interactive Visualizer) -->
+    <!-- ===================================================================== -->
+    <section id="visualizer" class="py-16 sm:py-20 bg-white border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    <span>تجربه تعاملی قبل از سفارش</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-theme-secondary mt-3">شبیه‌ساز زنده رنگ و متریال کابینت</h2>
+                <p class="text-sm sm:text-base text-walnut-600 mt-2">ترکیب رنگ درب کابینت‌ها و سنگ صفحه کانترتاپ را به صورت زنده روی آشپزخانه نمونه امتحان کنید.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-cream rounded-3xl p-5 sm:p-8 border border-walnut-200 shadow-lg">
+                <!-- تصویر برداری تعاملی آشپزخانه -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-2xl overflow-hidden shadow-md border-2 border-white bg-walnut-100">
+                        <svg viewBox="0 0 800 520" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#F8F5F0"/>
+                                    <stop offset="100%" stop-color="#EAE2D3"/>
+                                </linearGradient>
+                                <pattern id="iranianTile" width="28" height="28" patternUnits="userSpaceOnUse">
+                                    <rect width="28" height="28" fill="#FCFBF9"/>
+                                    <path d="M14 0L19 9L28 14L19 19L14 28L9 19L0 14L9 9Z" fill="none" stroke="#C59B27" stroke-width="0.7" stroke-opacity="0.35"/>
+                                    <circle cx="14" cy="14" r="2.5" fill="#0D7377" fill-opacity="0.25"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- دیوار -->
+                            <rect width="800" height="430" fill="url(#bgWall)"/>
+                            <!-- کاشی بین کابینتی با طرح گره‌چینی ایرانی -->
+                            <rect x="55" y="195" width="690" height="110" fill="url(#iranianTile)"/>
+                            <!-- کفپوش پارکت -->
+                            <rect y="430" width="800" height="90" fill="#D4BFA8"/>
+                            <line x1="0" y1="430" x2="800" y2="430" stroke="#8C6D53" stroke-width="2"/>
+
+                            <!-- کابینت‌های هوایی -->
+                            <g>
+                                <rect x="55" y="45" width="145" height="150" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="65" y="55" width="125" height="130" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+                                <rect x="205" y="45" width="145" height="150" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="215" y="55" width="125" height="130" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+                                <!-- هود مخفی با نوار طلایی -->
+                                <path d="M362 45 H438 L456 162 H344 Z" fill="#231915"/>
+                                <rect x="340" y="160" width="120" height="7" rx="2" fill="#C59B27"/>
+
+                                <rect x="450" y="45" width="145" height="150" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="460" y="55" width="125" height="130" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+                                <rect x="600" y="45" width="145" height="150" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="610" y="55" width="125" height="130" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- نور مخفی زیر کابینت -->
+                            <rect x="60" y="195" width="285" height="4" fill="#FEF08A" opacity="0.9"/>
+                            <rect x="455" y="195" width="285" height="4" fill="#FEF08A" opacity="0.9"/>
+
+                            <!-- کابینت‌های زمینی -->
+                            <g>
+                                <!-- پاخور -->
+                                <rect x="65" y="435" width="670" height="16" fill="#1C140F"/>
+
+                                <!-- کشوها -->
+                                <rect x="55" y="312" width="160" height="123" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <line x1="60" y1="352" x2="210" y2="352" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                                <line x1="60" y1="394" x2="210" y2="394" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                                <rect x="120" y="330" width="30" height="4" rx="2" fill="#C59B27"/>
+                                <rect x="120" y="370" width="30" height="4" rx="2" fill="#C59B27"/>
+                                <rect x="120" y="412" width="30" height="4" rx="2" fill="#C59B27"/>
+
+                                <!-- فر توکار و گاز -->
+                                <rect x="220" y="312" width="180" height="123" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="242" y="326" width="136" height="94" rx="6" fill="#18181B" stroke="#C59B27" stroke-width="1.5"/>
+                                <rect x="256" y="348" width="108" height="54" rx="3" fill="#27272A"/>
+                                <rect x="252" y="294" width="116" height="6" rx="2" fill="#18181B"/>
+
+                                <!-- یونیت سینک -->
+                                <rect x="405" y="312" width="165" height="123" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <line x1="487" y1="315" x2="487" y2="432" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                                <rect x="474" y="332" width="4" height="26" rx="2" fill="#C59B27"/>
+                                <rect x="498" y="332" width="4" height="26" rx="2" fill="#C59B27"/>
+                                <!-- شیر آب -->
+                                <path d="M487 300 V262 C487 248, 508 248, 508 262 V272" fill="none" stroke="#C59B27" stroke-width="4" stroke-linecap="round"/>
+
+                                <!-- یونیت راست -->
+                                <rect x="575" y="312" width="170" height="123" rx="4" class="svg-cab-part" fill="#4E342E"/>
+                                <rect x="585" y="322" width="150" height="103" rx="2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+                                <rect x="593" y="332" width="4" height="26" rx="2" fill="#C59B27"/>
+                            </g>
+
+                            <!-- صفحه روی کابینت (Countertop) -->
+                            <rect x="48" y="300" width="704" height="13" rx="3" class="svg-counter-part" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+                        </svg>
+
+                        <!-- نوار وضعیت پایین پیش‌نمایش -->
+                        <div class="bg-walnut-950 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span id="visCabDot" class="w-3.5 h-3.5 rounded-full border border-white"></span>
+                                <span>رنگ درب: <strong id="visCabLabel" class="text-saffron-400">چوب گردوی اصیل</strong></span>
+                            </div>
+                            <div>
+                                <span>صفحه کانتر: <strong id="visCntLabel" class="text-turquoise-100">کوارتز سفید برفی</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- کنترل‌های رنگ -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <label class="block text-sm font-black text-walnut-900 mb-3">۱. انتخاب رنگ و متریال درب کابینت:</label>
+                        <div id="visCabSwatches" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <!-- رندر پویا با JS -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-walnut-200">
+                        <label class="block text-sm font-black text-walnut-900 mb-3">۲. انتخاب صفحه روی کابینت (کانترتاپ):</label>
+                        <div id="visCntSwatches" class="grid grid-cols-2 gap-2.5">
+                            <!-- رندر پویا با JS -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-walnut-200 flex items-center justify-between gap-3">
+                        <p class="text-xs text-walnut-600 leading-relaxed">این ترکیب را پسندیدید؟ همین حالا استعلام قیمت بگیرید.</p>
+                        <a href="#contact" onclick="applyVisualizerToContact()" class="shrink-0 bg-theme-primary hover:opacity-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition">
+                            سفارش این ترکیب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش پنجم: اسلایدر مقایسه قبل و بعد بازسازی -->
+    <!-- ===================================================================== -->
+    <section id="before-after" class="py-16 sm:py-20 persian-pattern border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-theme-accent bg-saffron-500/15 px-3.5 py-1.5 rounded-full">
+                        <i data-lucide="split-square-horizontal" class="w-4 h-4"></i>
+                        <span>تحول فضای آشپزخانه</span>
+                    </span>
+                    <h2 id="baTitle" data-editable="beforeAfter.title" class="text-2xl sm:text-3xl font-black text-theme-secondary leading-snug">
+                        مقایسه قبل و بعد بازسازی آشپزخانه
+                    </h2>
+                    <p id="baDesc" data-editable="beforeAfter.description" class="text-sm sm:text-base text-walnut-700 leading-relaxed">
+                        دستگیره وسط تصویر را به چپ و راست بکشید تا تغییر چشمگیر آشپزخانه قدیمی را پس از طراحی و اجرای «کابینت جو» مشاهده کنید.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-white p-3.5 rounded-2xl border border-walnut-200">
+                            <span class="text-xs font-extrabold text-red-700 block mb-1">وضعیت قبل:</span>
+                            <p id="baBeforeText" class="text-xs text-walnut-600 leading-relaxed">کابینت فلزی فرسوده، نورپردازی ضعیف و فضای پرت</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-theme-primary/40">
+                            <span class="text-xs font-extrabold text-theme-primary block mb-1">وضعیت بعد:</span>
+                            <p id="baAfterText" class="text-xs text-walnut-600 leading-relaxed">نئوکلاسیک مدرن، نور مخفی و ۴۰٪ فضای ذخیره‌سازی بیشتر</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div id="baContainer" class="ba-container relative w-full aspect-[16/10] rounded-3xl overflow-hidden shadow-xl border-4 border-white cursor-ew-resize bg-walnut-200">
+                        <!-- تصویر بعد (پس‌زمینه کامل) -->
+                        <img id="baAfterImg" 
+                             src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85" 
+                             onerror="this.src='https://placehold.co/900x560/0D7377/FFFFFF?text=After+Renovation'"
+                             alt="بعد از بازسازی" 
+                             class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+                        <span class="absolute top-4 left-4 bg-theme-primary text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow pointer-events-none">بعد از اجرا</span>
+
+                        <!-- تصویر قبل (لایه برش خورده) -->
+                        <div id="baBeforeLayer" class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none" style="clip-path: inset(0 0 0 50%);">
+                            <img id="baBeforeImg" 
+                                 src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1100&q=80" 
+                                 onerror="this.src='https://placehold.co/900x560/5D4231/FFFFFF?text=Before+Renovation'"
+                                 alt="قبل از بازسازی" 
+                                 class="w-full h-full object-cover filter sepia-[.25] contrast-90">
+                            <span class="absolute top-4 right-4 bg-walnut-950/90 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">قبل از بازسازی</span>
+                        </div>
+
+                        <!-- خط و دستگیره اسلایدر -->
+                        <div id="baDivider" class="absolute top-0 bottom-0 w-1 bg-white shadow-lg pointer-events-none" style="left: 50%;">
+                            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-theme-accent text-walnut-950 border-2 border-white shadow-xl flex items-center justify-center">
+                                <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش ششم: محاسبه‌گر هوشمند قیمت آنلاین -->
+    <!-- ===================================================================== -->
+    <section id="calculator" class="py-16 sm:py-20 bg-white border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">برآورد شفاف و لحظه‌ای</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-theme-secondary mt-3">محاسبه‌گر هوشمند قیمت کابینت</h2>
+                <p class="text-sm sm:text-base text-walnut-600 mt-2">مشخصات آشپزخانه خود را وارد کنید تا هزینه تقریبی ساخت و نصب بلافاصله محاسبه شود.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- فرم تنظیمات محاسبه -->
+                <div class="lg:col-span-7 bg-cream p-6 sm:p-8 rounded-3xl border border-walnut-200 space-y-6">
+                    <div>
+                        <label class="block text-sm font-black text-walnut-900 mb-3">۱. سبک کابینت را انتخاب کنید:</label>
+                        <div id="calcStyleButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <!-- رندر پویا با JS -->
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                        <div class="bg-white p-4 rounded-2xl border border-walnut-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-bold text-walnut-800">متراژ کابینت زمینی (متر طول):</label>
+                                <span id="baseMeterDisplay" class="text-sm font-black text-theme-primary">۴ متر</span>
+                            </div>
+                            <input type="range" id="baseMeterInput" min="1" max="15" step="0.5" value="4" oninput="calculatePrice()" class="w-full accent-[#0D7377] cursor-pointer">
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-walnut-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-bold text-walnut-800">متراژ کابینت هوایی (متر طول):</label>
+                                <span id="wallMeterDisplay" class="text-sm font-black text-theme-primary">۳.۵ متر</span>
+                            </div>
+                            <input type="range" id="wallMeterInput" min="0" max="15" step="0.5" value="3.5" oninput="calculatePrice()" class="w-full accent-[#0D7377] cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-walnut-800 mb-2">جنس بدنه (یونیت):</label>
+                            <select id="calcBodySelect" onchange="calculatePrice()" class="w-full bg-white border border-walnut-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-walnut-900">
+                                <option value="1">MDF درجه یک آرین‌سینا / پاک‌چوب</option>
+                                <option value="1.15">MDF ضدآب (واترپروف) ویژه سینک</option>
+                                <option value="1.25">فومیزه PVC تمام ضدآب</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-walnut-800 mb-2">پکیج یراق‌آلات و لولا:</label>
+                            <select id="calcHardwareSelect" onchange="calculatePrice()" class="w-full bg-white border border-walnut-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-walnut-900">
+                                <option value="1">استاندارد آرام‌بند (گارانتی ۳ ساله)</option>
+                                <option value="1.18">پکیج بلوم (Blum) اتریش و فانتونی</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-walnut-800 mb-2">جنس صفحه روی کابینت (کانترتاپ):</label>
+                        <div id="calcCounterButtons" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <!-- رندر پویا با JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- کارت نتیجه برآورد و ثبت درخواست -->
+                <div class="lg:col-span-5 bg-walnut-950 text-white p-6 sm:p-8 rounded-3xl shadow-2xl border border-saffron-500/30 space-y-6">
+                    <div class="flex items-center justify-between border-b border-walnut-800 pb-4">
+                        <span class="text-sm font-bold text-walnut-300">برآورد هزینه کل پروژه</span>
+                        <span class="text-xs bg-saffron-500/20 text-saffron-400 px-3 py-1 rounded-full font-bold">شامل ساخت و نصب</span>
+                    </div>
+
+                    <div class="text-center py-4 bg-walnut-900/80 rounded-2xl border border-walnut-800">
+                        <span class="text-xs text-walnut-400 block mb-1">بازه قیمت تقریبی:</span>
+                        <div id="calcTotalPriceText" class="text-2xl sm:text-3xl font-black text-saffron-400 tracking-tight">۴۸,۵۰۰,۰۰۰ تومان</div>
+                        <span id="calcSummaryLine" class="text-[11px] text-walnut-400 block mt-2">مدرن و مینیمال • ۷.۵ متر ترکیبی</span>
+                    </div>
+
+                    <form onsubmit="submitCalculatorOrder(event)" class="space-y-3 pt-2">
+                        <p class="text-xs text-walnut-300 font-bold">ارسال این پیش‌فاکتور برای کارشناسان جهت تماس و مشاوره:</p>
+                        <input type="text" id="calcCustomerName" required placeholder="نام و نام خانوادگی شما" class="w-full bg-walnut-900 border border-walnut-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-walnut-500 focus:border-saffron-400 outline-none">
+                        <input type="tel" id="calcCustomerPhone" required placeholder="شماره موبایل (مثلاً 09123456789)" class="w-full bg-walnut-900 border border-walnut-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-walnut-500 focus:border-saffron-400 outline-none text-left" dir="ltr">
+                        <button type="submit" class="w-full bg-theme-primary hover:opacity-95 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>ثبت استعلام و دریافت مشاوره رایگان</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش هفتم: درباره ما و نظرات مشتریان -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 sm:py-20 persian-pattern border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+            <!-- درباره ما -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white p-6 sm:p-10 rounded-3xl border border-walnut-200 shadow-sm">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-walnut-100">
+                        <img id="aboutImage" 
+                             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/3E2723/FAF7F2?text=About+Cabinet+Joo'"
+                             alt="کارگاه کابینت جو" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">درباره مجموعه کابینت جو</span>
+                    <h2 id="aboutTitle" data-editable="about.title" class="text-2xl sm:text-3xl font-black text-theme-secondary">
+                        چرا خانواده‌های ایرانی «کابینت جو» را انتخاب می‌کنند؟
+                    </h2>
+                    <p id="aboutDesc" data-editable="about.description" class="text-sm sm:text-base text-walnut-700 leading-relaxed">
+                        مجموعه کابینت جو با هدف پیوند دادن ظرافت‌های معماری ایرانی با تکنولوژی روز صنعت چوب و MDF بنیان‌گذاری شد. ما در کارگاه اختصاصی خود با بهره‌گیری از دستگاه‌های تمام اتوماتیک CNC و رنگ‌کاری پلی‌اورتان، محصولاتی ماندگار، ضدآب و چشم‌نواز تولید می‌کنیم.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-cream p-3.5 rounded-2xl border border-walnut-200 flex items-center gap-2.5">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-theme-primary shrink-0"></i>
+                            <span class="text-xs font-bold text-walnut-900">قرارداد رسمی و تحویل به‌موقع</span>
+                        </div>
+                        <div class="bg-cream p-3.5 rounded-2xl border border-walnut-200 flex items-center gap-2.5">
+                            <i data-lucide="box" class="w-5 h-5 text-theme-accent shrink-0"></i>
+                            <span class="text-xs font-bold text-walnut-900">طراحی سه‌بعدی قبل از ساخت</span>
+                        </div>
+                        <div class="bg-cream p-3.5 rounded-2xl border border-walnut-200 flex items-center gap-2.5">
+                            <i data-lucide="award" class="w-5 h-5 text-theme-primary shrink-0"></i>
+                            <span class="text-xs font-bold text-walnut-900">ضمانت کتبی ۶۰ ماهه</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نظرات مشتریان -->
+            <div>
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-theme-accent bg-saffron-500/15 px-3.5 py-1.5 rounded-full">تجربه کارفرمایان عزیز</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-theme-secondary mt-3">دیدگاه مشتریان کابینت جو</h2>
+                </div>
+                <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- رندر پویا با JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش هشتم: سوالات متداول (FAQ) -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-walnut-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">پرسش‌های پرتکرار</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-theme-secondary mt-3">سوالات متداول درباره طراحی و اجرای کابینت</h2>
+            </div>
+            <div id="faqList" class="space-y-3">
+                <!-- رندر پویا با JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش نهم: تماس و درخواست مشاوره -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-16 sm:py-20 persian-pattern border-t border-walnut-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white rounded-3xl p-6 sm:p-10 border border-walnut-200 shadow-lg">
+                <!-- اطلاعات تماس -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold text-theme-primary bg-turquoise-50 px-3.5 py-1.5 rounded-full">ارتباط مستقیم با طراحان</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-theme-secondary mt-3">درخواست مشاوره و بازدید رایگان</h2>
+                        <p class="text-sm text-walnut-600 mt-2 leading-relaxed">برای دریافت مشاوره تخصصی، اندازه‌گیری در محل یا بازدید از نمایشگاه دائمی کابینت جو با ما در ارتباط باشید.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-turquoise-50 text-theme-primary flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-walnut-500 block">تلفن‌های مشاوره و فروش:</span>
+                                <span id="contactPhone1" class="font-black text-walnut-900 text-sm sm:text-base block mt-0.5" dir="ltr">۰۲۱ - ۸۸۴۵۹۲۱۰</span>
+                                <span id="contactPhone2" class="font-bold text-walnut-700 text-xs sm:text-sm block" dir="ltr">۰۹۱۲ - ۳۴۵ ۶۷۸۹</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-saffron-500/15 text-theme-accent flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-walnut-500 block">آدرس نمایشگاه و کارگاه:</span>
+                                <p id="contactAddress" class="font-bold text-walnut-900 text-xs sm:text-sm mt-0.5 leading-relaxed">تهران، خیابان سهروردی شمالی، نبش کوچه باغ، پلاک ۱۲۴، نمایشگاه کابینت جو</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-walnut-100 text-walnut-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-walnut-500 block">ساعات کاری:</span>
+                                <p id="contactHours" class="font-bold text-walnut-900 text-xs sm:text-sm mt-0.5">شنبه تا پنج‌شنبه: ۹:۰۰ صبح الی ۱۹:۳۰ عصر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فرم پیام -->
+                <div class="lg:col-span-7 bg-cream p-6 sm:p-8 rounded-2xl border border-walnut-200">
+                    <form onsubmit="submitContactForm(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-walnut-800 mb-1.5">نام و نام خانوادگی *</label>
+                                <input type="text" id="contactName" required placeholder="مثلاً: علی رضایی" class="w-full bg-white border border-walnut-300 rounded-xl px-4 py-2.5 text-sm focus:border-theme-primary outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-walnut-800 mb-1.5">شماره تماس *</label>
+                                <input type="tel" id="contactPhone" required placeholder="0912..." dir="ltr" class="w-full bg-white border border-walnut-300 rounded-xl px-4 py-2.5 text-sm text-left focus:border-theme-primary outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-walnut-800 mb-1.5">سبک مورد علاقه</label>
+                                <select id="contactStyleSelect" class="w-full bg-white border border-walnut-300 rounded-xl px-4 py-2.5 text-sm focus:border-theme-primary outline-none">
+                                    <!-- رندر پویا با JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-walnut-800 mb-1.5">شهر / محدوده پروژه</label>
+                                <input type="text" id="contactCity" placeholder="مثلاً: تهران، سعادت‌آباد" class="w-full bg-white border border-walnut-300 rounded-xl px-4 py-2.5 text-sm focus:border-theme-primary outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-walnut-800 mb-1.5">توضیحات یا متراژ تقریبی</label>
+                            <textarea id="contactMessage" rows="3" placeholder="توضیحات خود را بنویسید..." class="w-full bg-white border border-walnut-300 rounded-xl px-4 py-2.5 text-sm focus:border-theme-primary outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-theme-secondary hover:opacity-95 text-white font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-saffron-400"></i>
+                            <span>ارسال درخواست مشاوره</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- فوتر (Footer) -->
+    <!-- ===================================================================== -->
+    <footer class="bg-walnut-950 text-walnut-300 pt-14 pb-8 border-t border-walnut-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-walnut-800">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span id="footerBrandName" class="text-xl font-black text-white">کابینت جو</span>
+                        <span class="text-xs bg-saffron-500/20 text-saffron-400 px-2.5 py-0.5 rounded-full font-bold">اصالت و مدرنیته</span>
+                    </div>
+                    <p id="footerAbout" data-editable="site.footerAbout" class="text-xs sm:text-sm text-walnut-400 leading-relaxed">
+                        طراحی، تولید و اجرای تخصصی انواع کابینت آشپزخانه، کمد دیواری و دکوراسیون چوبی با ترکیب هنر اصیل ایرانی و استانداردهای روز دنیا.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">دسترسی سریع</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><a href="#portfolio" class="hover:text-saffron-400 transition">گالری نمونه کارها</a></li>
+                        <li><a href="#visualizer" class="hover:text-saffron-400 transition">شبیه‌ساز زنده متریال</a></li>
+                        <li><a href="#before-after" class="hover:text-saffron-400 transition">مقایسه قبل و بعد</a></li>
+                        <li><a href="#calculator" class="hover:text-saffron-400 transition">محاسبه آنلاین قیمت</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">شبکه‌های اجتماعی</h4>
+                    <div class="flex items-center gap-3">
+                        <a id="socialInstagram" href="#" target="_blank" class="w-10 h-10 rounded-xl bg-walnut-900 hover:bg-theme-primary text-white flex items-center justify-center transition" title="اینستاگرام">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a id="socialTelegram" href="#" target="_blank" class="w-10 h-10 rounded-xl bg-walnut-900 hover:bg-theme-primary text-white flex items-center justify-center transition" title="تلگرام">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </a>
+                        <a id="socialWhatsapp" href="#" target="_blank" class="w-10 h-10 rounded-xl bg-walnut-900 hover:bg-[#25D366] text-white flex items-center justify-center transition" title="واتساپ">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-walnut-500">
+                <p id="footerCopyright" data-editable="site.copyright">© ۱۴۰۵ تمامی حقوق برای مجموعه «کابینت جو» محفوظ است.</p>
+                <p>طراحی شده با الهام از معماری اصیل ایرانی</p>
+            </div>
+
+            <!-- کادر امضای سازنده -->
+            <div class="mt-6 flex justify-center">
+                <a href="mailto:dresmaeil66@gmail.com" dir="ltr" class="inline-flex items-center gap-2 bg-walnut-900/90 hover:bg-walnut-800 border border-saffron-500/30 hover:border-saffron-400/70 px-4 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-walnut-300 hover:text-saffron-400 shadow-sm transition">
+                    <i data-lucide="code-2" class="w-3.5 h-3.5 text-saffron-400"></i>
+                    <span>made by: dresmaeil66@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- دکمه‌های شناور ارتباط سریع -->
+    <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-2">
+        <a id="floatWaBtn" href="https://wa.me/989123456789" target="_blank" class="w-12 h-12 rounded-2xl bg-[#25D366] hover:opacity-95 text-white shadow-xl flex items-center justify-center transition hover:scale-105" title="گفتگو در واتساپ">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+        </a>
+        <a id="floatCallBtn" href="tel:02188459210" class="w-12 h-12 rounded-2xl bg-theme-primary hover:opacity-95 text-white shadow-xl flex items-center justify-center transition hover:scale-105" title="تماس تلفنی">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+        </a>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- مودال نمایش جزئیات کامل نمونه کار (گالری چندتصویری) -->
+    <!-- ===================================================================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-walnut-200 my-6">
+            <div class="relative aspect-video max-h-[400px] bg-walnut-900">
+                <img id="modalProjMainImg" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeProjectModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modalProjStyleBadge" class="absolute bottom-4 right-4 bg-theme-primary text-white text-xs font-bold px-4 py-1.5 rounded-full shadow"></span>
+            </div>
+
+            <!-- تصاویر بندانگشتی گالری -->
+            <div id="modalProjThumbs" class="hidden bg-walnut-950 px-6 py-3 flex items-center gap-2.5 overflow-x-auto"></div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-walnut-200 pb-4">
+                    <div>
+                        <h3 id="modalProjTitle" class="text-xl sm:text-2xl font-black text-walnut-900"></h3>
+                        <p id="modalProjLocation" class="text-xs sm:text-sm text-walnut-600 mt-1 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-theme-primary"></i>
+                            <span></span>
+                        </p>
+                    </div>
+                    <div class="bg-cream px-4 py-2 rounded-2xl border border-walnut-200">
+                        <span class="text-[11px] text-walnut-500 block">هزینه تقریبی اجرا:</span>
+                        <span id="modalProjPrice" class="text-sm sm:text-base font-black text-theme-primary"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-cream p-3 rounded-xl border border-walnut-200">
+                        <span class="text-[11px] text-walnut-500 block">متراژ اجرا</span>
+                        <strong id="modalProjArea" class="text-xs sm:text-sm text-walnut-900"></strong>
+                    </div>
+                    <div class="bg-cream p-3 rounded-xl border border-walnut-200">
+                        <span class="text-[11px] text-walnut-500 block">متریال و روکش</span>
+                        <strong id="modalProjMaterial" class="text-xs sm:text-sm text-walnut-900"></strong>
+                    </div>
+                    <div class="bg-cream p-3 rounded-xl border border-walnut-200">
+                        <span class="text-[11px] text-walnut-500 block">صفحه کانترتاپ</span>
+                        <strong id="modalProjCounter" class="text-xs sm:text-sm text-walnut-900"></strong>
+                    </div>
+                    <div class="bg-cream p-3 rounded-xl border border-walnut-200">
+                        <span class="text-[11px] text-walnut-500 block">زمان تحویل</span>
+                        <strong id="modalProjDuration" class="text-xs sm:text-sm text-walnut-900"></strong>
+                    </div>
+                </div>
+
+                <p id="modalProjDesc" class="text-sm text-walnut-700 leading-relaxed"></p>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl border border-walnut-300 text-walnut-700 font-bold text-sm hover:bg-walnut-100">بستن</button>
+                    <a href="#contact" onclick="orderSimilarFromModal()" class="px-6 py-2.5 rounded-xl bg-theme-primary text-white font-bold text-sm hover:opacity-95 flex items-center gap-2">
+                        <span>سفارش طرح مشابه</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- مودال ورود به پنل مدیریت -->
+    <!-- ===================================================================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-walnut-200 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-theme-secondary text-saffron-400 flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-lg text-walnut-900">ورود مدیر سایت</h3>
+                        <p class="text-xs text-walnut-500">پنل کنترل محتوای «کابینت جو»</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="p-2 rounded-xl hover:bg-walnut-100 text-walnut-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-walnut-800 mb-1.5">رمز عبور مدیریت:</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="رمز پیش‌فرض: 1234" dir="ltr" class="w-full bg-cream border border-walnut-300 rounded-xl px-4 py-3 text-center font-bold tracking-widest focus:border-theme-primary outline-none">
+                    <p class="text-[11px] text-walnut-500 mt-1.5 text-center">رمز ورود پیش‌فرض: <strong class="text-theme-primary">1234</strong> (قابل تغییر در پنل)</p>
+                </div>
+                <button type="submit" class="w-full bg-theme-primary hover:opacity-95 text-white font-extrabold py-3 rounded-xl shadow transition">
+                    ورود به پنل مدیریت
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- مودال ویرایش سریع متن روی صفحه (Live Text Editor) -->
+    <!-- ===================================================================== -->
+    <div id="liveTextModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-walnut-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-walnut-200 pb-3">
+                <h3 class="font-black text-base text-walnut-900">ویرایش مستقیم متن</h3>
+                <button onclick="closeLiveTextModal()" class="p-1.5 rounded-lg hover:bg-walnut-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <textarea id="liveTextArea" rows="4" class="w-full bg-cream border border-walnut-300 rounded-xl p-3.5 text-sm leading-relaxed focus:border-theme-primary outline-none"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeLiveTextModal()" class="px-4 py-2 rounded-xl border border-walnut-300 text-xs font-bold">انصراف</button>
+                <button onclick="saveLiveTextEdit()" class="px-5 py-2 rounded-xl bg-theme-primary text-white text-xs font-bold">ذخیره تغییر</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- داشبورد جامع مدیریت بدون نیاز به کدنویسی (No-Code CMS Drawer) -->
+    <!-- ===================================================================== -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-cream rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-walnut-300">
+            <!-- هدر پنل -->
+            <div class="bg-walnut-950 text-white px-5 py-4 flex items-center justify-between border-b border-walnut-800 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-saffron-500 text-walnut-950 flex items-center justify-center font-black">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-black text-base sm:text-lg">پنل جامع مدیریت «کابینت جو»</h2>
+                        <p class="text-[11px] text-walnut-400">تمام بخش‌های سایت را بدون نیاز به کدنویسی تغییر دهید</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminDrawer()" class="w-9 h-9 rounded-xl bg-walnut-800 hover:bg-walnut-700 text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- بدنه پنل (منو + محتوا) -->
+            <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+                <!-- نوار تب‌ها -->
+                <div class="md:w-64 bg-white border-b md:border-b-0 md:border-l border-walnut-200 p-3 flex md:flex-col gap-1.5 overflow-x-auto shrink-0">
+                    <button onclick="switchCmsTab('projects')" id="cms-btn-projects" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap bg-theme-primary text-white">
+                        <i data-lucide="images" class="w-4 h-4"></i>
+                        <span>نمونه کارها (افزودن/حذف)</span>
+                    </button>
+                    <button onclick="switchCmsTab('visual')" id="cms-btn-visual" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-walnut-700 hover:bg-walnut-100">
+                        <i data-lucide="palette" class="w-4 h-4"></i>
+                        <span>شبیه‌ساز رنگ و قبل/بعد</span>
+                    </button>
+                    <button onclick="switchCmsTab('pricing')" id="cms-btn-pricing" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-walnut-700 hover:bg-walnut-100">
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                        <span>تعرفه‌های ماشین‌حساب</span>
+                    </button>
+                    <button onclick="switchCmsTab('content')" id="cms-btn-content" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-walnut-700 hover:bg-walnut-100">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>سوالات متداول و نظرات</span>
+                    </button>
+                    <button onclick="switchCmsTab('inquiries')" id="cms-btn-inquiries" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-walnut-700 hover:bg-walnut-100">
+                        <i data-lucide="inbox" class="w-4 h-4"></i>
+                        <span>پیام‌ها و استعلام‌ها</span>
+                        <span id="cmsTabUnreadBadge" class="hidden bg-red-500 text-white text-[10px] px-1.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="switchCmsTab('settings')" id="cms-btn-settings" class="cms-tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap text-walnut-700 hover:bg-walnut-100">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                        <span>تنظیمات کل، رنگ تم و پشتیبان</span>
+                    </button>
+                </div>
+
+                <!-- محتوای تب‌ها -->
+                <div class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
+                    
+                    <!-- تب ۱: مدیریت نمونه کارها -->
+                    <div id="cms-tab-projects" class="cms-tab-panel space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="font-black text-base text-walnut-900">مدیریت گالری نمونه کارها</h3>
+                            <button onclick="openProjectForm()" class="bg-theme-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>افزودن نمونه کار جدید</span>
+                            </button>
+                        </div>
+
+                        <!-- فرم افزودن/ویرایش پروژه -->
+                        <div id="projectEditorBox" class="hidden bg-white p-5 rounded-2xl border-2 border-theme-primary/40 space-y-4">
+                            <h4 id="projFormTitle" class="font-black text-sm text-theme-primary">افزودن نمونه کار جدید</h4>
+                            <form onsubmit="saveProjectItem(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <input type="hidden" id="editProjId">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">عنوان پروژه *</label>
+                                    <input type="text" id="pTitle" required class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">سبک اجرا *</label>
+                                    <select id="pStyle" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">موقعیت / شهر</label>
+                                    <input type="text" id="pLocation" placeholder="مثلاً: تهران، فرمانیه" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">متراژ اجرا</label>
+                                    <input type="text" id="pArea" placeholder="مثلاً: ۱۸ متر طول" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">متریال و رنگ</label>
+                                    <input type="text" id="pMaterial" placeholder="مثلاً: روکش چوب گردو و پلی‌اورتان" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">صفحه کانترتاپ</label>
+                                    <input type="text" id="pCounter" placeholder="مثلاً: سنگ کوارتز توتم" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">مدت زمان اجرا</label>
+                                    <input type="text" id="pDuration" placeholder="مثلاً: ۲۰ روز کاری" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">هزینه تقریبی</label>
+                                    <input type="text" id="pPrice" placeholder="مثلاً: ۱۴۰,۰۰۰,۰۰۰ تومان" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">تصویر اصلی (لینک یا آپلود از سیستم)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="pImage" dir="ltr" class="flex-1 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                        <label class="bg-walnut-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer shrink-0 flex items-center gap-1">
+                                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                            <span>آپلود عکس</span>
+                                            <input type="file" accept="image/*" onchange="uploadImageToInput(event, 'pImage')" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">تصاویر گالری بیشتر (هر لینک در یک خط - اختیاری)</label>
+                                    <textarea id="pExtraImages" rows="2" dir="ltr" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left"></textarea>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">توضیحات پروژه</label>
+                                    <textarea id="pDesc" rows="2" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs"></textarea>
+                                </div>
+                                <div class="sm:col-span-2 flex justify-end gap-2">
+                                    <button type="button" onclick="closeProjectForm()" class="px-4 py-2 rounded-xl border border-walnut-300 text-xs font-bold">انصراف</button>
+                                    <button type="submit" class="px-5 py-2 rounded-xl bg-theme-primary text-white text-xs font-bold">ذخیره پروژه</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="adminProjectsList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <!-- تب ۲: شبیه‌ساز رنگ و قبل/بعد -->
+                    <div id="cms-tab-visual" class="cms-tab-panel hidden space-y-6">
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">تنظیمات بخش مقایسه قبل و بعد</h3>
+                            <form onsubmit="saveBeforeAfterSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">تیتر بخش</label>
+                                    <input type="text" id="cmsBaTitle" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold mb-1">توضیحات</label>
+                                    <textarea id="cmsBaDesc" rows="2" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">تصویر قبل از بازسازی</label>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" id="cmsBaBeforeImg" dir="ltr" class="flex-1 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                        <label class="bg-walnut-800 text-white text-xs px-3 py-2 rounded-xl cursor-pointer">آپلود<input type="file" accept="image/*" onchange="uploadImageToInput(event, 'cmsBaBeforeImg')" class="hidden"></label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">تصویر بعد از بازسازی</label>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" id="cmsBaAfterImg" dir="ltr" class="flex-1 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                        <label class="bg-walnut-800 text-white text-xs px-3 py-2 rounded-xl cursor-pointer">آپلود<input type="file" accept="image/*" onchange="uploadImageToInput(event, 'cmsBaAfterImg')" class="hidden"></label>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2 flex justify-end">
+                                    <button type="submit" class="bg-theme-primary text-white text-xs font-bold px-5 py-2 rounded-xl">ذخیره تغییرات قبل و بعد</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">رنگ‌های درب کابینت در شبیه‌ساز زنده</h3>
+                            <form onsubmit="addVisCabColor(event)" class="flex flex-wrap gap-2">
+                                <input type="text" id="newCabColorName" required placeholder="نام رنگ (مثلاً: آبی فیروزه‌ای)" class="flex-1 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                <input type="color" id="newCabColorHex" value="#0D7377" class="w-10 h-9 rounded-lg border border-walnut-300 cursor-pointer">
+                                <button type="submit" class="bg-theme-primary text-white text-xs font-bold px-4 py-2 rounded-xl">افزودن رنگ</button>
+                            </form>
+                            <div id="adminVisCabList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- تب ۳: تعرفه‌های ماشین‌حساب -->
+                    <div id="cms-tab-pricing" class="cms-tab-panel hidden space-y-5">
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">تعرفه پایه هر متر استاندارد سبک‌ها (تومان)</h3>
+                            <div id="adminStylesPricingList" class="space-y-3"></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">تعرفه هر متر صفحه روی کابینت (تومان)</h3>
+                            <div id="adminCountersPricingList" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- تب ۴: سوالات متداول و نظرات -->
+                    <div id="cms-tab-content" class="cms-tab-panel hidden space-y-6">
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">مدیریت سوالات متداول (FAQ)</h3>
+                            <form onsubmit="addNewFaq(event)" class="space-y-2.5">
+                                <input type="text" id="newFaqQ" required placeholder="پرسش جدید..." class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                <textarea id="newFaqA" rows="2" required placeholder="پاسخ..." class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs"></textarea>
+                                <button type="submit" class="bg-theme-primary text-white text-xs font-bold px-4 py-2 rounded-xl">افزودن سوال</button>
+                            </form>
+                            <div id="adminFaqList" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">مدیریت نظرات مشتریان</h3>
+                            <form onsubmit="addNewTestimonial(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="newTestName" required placeholder="نام مشتری" class="bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                <input type="text" id="newTestProject" required placeholder="عنوان پروژه (مثلاً: کابینت نئوکلاسیک)" class="bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                <textarea id="newTestText" rows="2" required placeholder="متن نظر مشتری..." class="sm:col-span-2 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs"></textarea>
+                                <button type="submit" class="sm:col-span-2 bg-theme-primary text-white text-xs font-bold px-4 py-2 rounded-xl">افزودن نظر</button>
+                            </form>
+                            <div id="adminTestimonialsList" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- تب ۵: پیام‌ها و استعلام‌های مشتریان -->
+                    <div id="cms-tab-inquiries" class="cms-tab-panel hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-black text-base text-walnut-900">صندوق استعلام قیمت و پیام‌های مشتریان</h3>
+                            <button onclick="clearAllInquiries()" class="text-xs text-red-600 hover:underline font-bold">پاک کردن همه</button>
+                        </div>
+                        <div id="adminInquiriesList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- تب ۶: تنظیمات کل، رنگ‌بندی و پشتیبان -->
+                    <div id="cms-tab-settings" class="cms-tab-panel hidden space-y-6">
+                        <form onsubmit="saveGeneralSettings(event)" class="bg-white p-5 rounded-2xl border border-walnut-200 space-y-4">
+                            <h3 class="font-black text-sm text-walnut-900 border-b border-walnut-200 pb-2">اطلاعات برند، تماس و پالت رنگی سایت</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">نام برند</label>
+                                    <input type="text" id="setBrandName" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">شماره تماس ۱</label>
+                                    <input type="text" id="setPhone1" dir="ltr" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">شماره تماس ۲ / واتساپ</label>
+                                    <input type="text" id="setPhone2" dir="ltr" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-xs font-bold mb-1">آدرس نمایشگاه</label>
+                                    <input type="text" id="setAddress" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <label class="block text-xs font-bold mb-1">تصویر اصلی بخش هیرو (صفحه اول)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="setHeroImg" dir="ltr" class="flex-1 bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                        <label class="bg-walnut-800 text-white text-xs px-3 py-2 rounded-xl cursor-pointer">آپلود<input type="file" accept="image/*" onchange="uploadImageToInput(event, 'setHeroImg')" class="hidden"></label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">رنگ اصلی (فیروزه‌ای)</label>
+                                    <input type="color" id="setColorPrimary" class="w-full h-9 rounded-lg border border-walnut-300 cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">رنگ ثانویه (چوب گردو)</label>
+                                    <input type="color" id="setColorSecondary" class="w-full h-9 rounded-lg border border-walnut-300 cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">رنگ تاکیدی (طلایی)</label>
+                                    <input type="color" id="setColorAccent" class="w-full h-9 rounded-lg border border-walnut-300 cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">رمز عبور جدید ادمین</label>
+                                    <input type="text" id="setAdminPass" dir="ltr" class="w-full bg-cream border border-walnut-300 rounded-xl px-3 py-2 text-xs text-left">
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="bg-theme-primary text-white text-xs font-bold px-5 py-2.5 rounded-xl">ذخیره تنظیمات</button>
+                            </div>
+                        </form>
+
+                        <!-- پشتیبان‌گیری و بازیابی -->
+                        <div class="bg-white p-5 rounded-2xl border border-walnut-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-bold text-sm text-walnut-900">پشتیبان‌گیری و بازنشانی اطلاعات</h4>
+                                <p class="text-xs text-walnut-500">خروجی گرفتن از کل اطلاعات سایت یا بازگشت به حالت اولیه</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="exportBackupJson()" class="bg-walnut-800 text-white text-xs font-bold px-4 py-2 rounded-xl">دانلود پشتیبان (JSON)</button>
+                                <button onclick="resetToFactoryDefaults()" class="bg-red-50 text-red-700 border border-red-200 text-xs font-bold px-4 py-2 rounded-xl">بازنشانی کارخانه</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- اعلان شناور (Toast Notification) -->
+    <!-- ===================================================================== -->
+    <div id="toastBox" class="fixed bottom-5 left-5 z-50 hidden bg-walnut-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-saffron-500/40 flex items-center gap-3 text-xs sm:text-sm font-bold">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- اسکریپت کامل منطق سایت، ماشین‌حساب، شبیه‌ساز و پنل ادمین -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // داده‌های پیش‌فرض کامل و استاندارد سایت «کابینت جو»
+        // =========================================================================
+        const DEFAULT_DATA = {
+            adminPassword: "1234",
+            theme: {
+                primary: "#0D7377",
+                secondary: "#2E221A",
+                accent: "#C59B27",
+                bg: "#FAF7F2"
+            },
+            site: {
+                name: "کابینت جو",
+                tagline: "معماری آشپزخانه مدرن و ایرانی",
+                phone1: "۰۲۱ - ۸۸۴۵۹۲۱۰",
+                phone2: "۰۹۱۲ - ۳۴۵ ۶۷۸۹",
+                address: "تهران، خیابان سهروردی شمالی، نبش کوچه باغ، پلاک ۱۲۴، نمایشگاه کابینت جو",
+                workingHours: "شنبه تا پنج‌شنبه: ۹:۰۰ صبح الی ۱۹:۳۰ عصر",
+                instagram: "https://instagram.com",
+                telegram: "https://t.me",
+                whatsapp: "https://wa.me/989123456789",
+                footerAbout: "طراحی، تولید و اجرای تخصصی انواع کابینت آشپزخانه، کمد دیواری و دکوراسیون چوبی با ترکیب هنر اصیل ایرانی و استانداردهای روز دنیا.",
+                copyright: "© ۱۴۰۵ تمامی حقوق برای مجموعه «کابینت جو» محفوظ است."
+            },
+            hero: {
+                badge: "تلفیق هنر گره‌چینی ایرانی و طراحی مینیمال روز",
+                title: "خلق آشپزخانه‌ای اصیل، گرم و ماندگار برای خانه ایرانی",
+                subtitle: "در «کابینت جو»، ما فراتر از ساخت کابینت عمل می‌کنیم؛ با بهره‌گیری از چوب‌های طبیعی، یراق‌آلات تراز اول اروپایی و ظرافت‌های معماری ایرانی، قلب خانه شما را طراحی و اجرا می‌کنیم.",
+                stat1Num: "+۴۸۰",
+                stat1Label: "پروژه موفق اجرا شده",
+                stat2Num: "۱۴ سال",
+                stat2Label: "تجربه تخصصی طراحی",
+                stat3Num: "۵ سال",
+                stat3Label: "ضمانت کتبی یراق و بدنه",
+                image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+            },
+            sections: {
+                stylesTitle: "سبک‌های تخصصی کابینت جو",
+                stylesSubtitle: "متناسب با متراژ فضا، نورگیری و سلیقه معماری منزل شما",
+                portfolioTitle: "نمونه کارهای منتخب کابینت جو"
+            },
+            about: {
+                title: "چرا خانواده‌های ایرانی «کابینت جو» را انتخاب می‌کنند؟",
+                description: "مجموعه کابینت جو با هدف پیوند دادن ظرافت‌های معماری ایرانی با تکنولوژی روز صنعت چوب و MDF بنیان‌گذاری شد. ما در کارگاه اختصاصی خود با بهره‌گیری از دستگاه‌های تمام اتوماتیک CNC و رنگ‌کاری پلی‌اورتان، محصولاتی ماندگار، ضدآب و چشم‌نواز تولید می‌کنیم.",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+            },
+            beforeAfter: {
+                title: "مقایسه قبل و بعد بازسازی آشپزخانه",
+                description: "دستگیره وسط تصویر را به چپ و راست بکشید تا تغییر چشمگیر آشپزخانه قدیمی را پس از طراحی و اجرای «کابینت جو» مشاهده کنید.",
+                beforeLabel: "کابینت فلزی فرسوده، نورپردازی ضعیف و فضای پرت",
+                afterLabel: "نئوکلاسیک مدرن، نور مخفی و ۴۰٪ فضای ذخیره‌سازی بیشتر",
+                beforeImage: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1100&q=80",
+                afterImage: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1100&q=85"
+            },
+            visualizer: {
+                cabinetColors: [
+                    { id: "vc1", name: "چوب گردوی اصیل", hex: "#4E342E" },
+                    { id: "vc2", name: "فیروزه‌ای ایرانی", hex: "#0D7377" },
+                    { id: "vc3", name: "سفید سوپرمات", hex: "#F3F4F6" },
+                    { id: "vc4", name: "سبز سدری", hex: "#4A6B5D" },
+                    { id: "vc5", name: "طوسی ذغالی", hex: "#475569" },
+                    { id: "vc6", name: "کرم نسکافه‌ای", hex: "#C8B6A6" }
+                ],
+                counterColors: [
+                    { id: "vct1", name: "کوارتز سفید برفی", hex: "#FFFFFF" },
+                    { id: "vct2", name: "مرمر مشکی رگه‌دار", hex: "#1F2937" },
+                    { id: "vct3", name: "چوب بلوط گرم", hex: "#A88161" },
+                    { id: "vct4", name: "کورین کرم سنگی", hex: "#E7DFD5" }
+                ]
+            },
+            styles: [
+                {
+                    id: "modern",
+                    name: "مدرن و مینیمال",
+                    pricePerMeter: 7800000,
+                    icon: "sparkles",
+                    desc: "خطوط صاف، درب‌های مگنتی بدون دستگیره و نورپردازی مخفی برای فضاهای امروزی"
+                },
+                {
+                    id: "neoclassic",
+                    name: "نئوکلاسیک ایرانی",
+                    pricePerMeter: 10500000,
+                    icon: "crown",
+                    desc: "تلفیق قاب‌بندی‌های ظریف CNC، سرستون‌های اصیل و رنگ پلی‌اورتان مات"
+                },
+                {
+                    id: "wood",
+                    name: "تمام چوب طبیعی",
+                    pricePerMeter: 14800000,
+                    icon: "trees",
+                    desc: "ساخته شده از چوب گردو و بلوط طبیعی با حس گرما و اصالت معماری ایرانی"
+                },
+                {
+                    id: "highgloss",
+                    name: "های‌گلاس و انزو",
+                    pricePerMeter: 8900000,
+                    icon: "gem",
+                    desc: "سطوح براق و آینه‌ای با انعکاس نور بالا؛ ایده‌آل برای آشپزخانه‌های دلباز"
+                }
+            ],
+            countertops: [
+                { id: "hpl", name: "صفحه HPL شرکتی ۵ سانتی", pricePerMeter: 1800000 },
+                { id: "corian", name: "سنگ مصنوعی کورین یکپارچه", pricePerMeter: 4500000 },
+                { id: "quartz", name: "سنگ کوارتز ضدخش و آنتی‌باکتریال", pricePerMeter: 6200000 }
+            ],
+            projects: [
+                {
+                    id: "p1",
+                    title: "آشپزخانه نئوکلاسیک فیروزه و کرم",
+                    styleId: "neoclassic",
+                    location: "تهران، زعفرانیه",
+                    area: "۱۸ متر طول",
+                    material: "MDF واناچای با رنگ پلی‌اورتان",
+                    countertop: "سنگ کوارتز سفید رگه‌دار",
+                    duration: "۲۲ روز کاری",
+                    price: "۱۸۵,۰۰۰,۰۰۰ تومان",
+                    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=85",
+                    extraImages: [
+                        "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+                        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+                    ],
+                    description: "طراحی سفارشی با الهام از طیف رنگی کاشی‌های فیروزه‌ای ایرانی در ترکیب با کرم استخوانی. مجهز به سوپرمارکت ریلی، سبدهای مجیک کرنر و یراق‌آلات تمام بلوم اتریش."
+                },
+                {
+                    id: "p2",
+                    title: "کابینت مدرن چوب گردو و طوسی مات",
+                    styleId: "modern",
+                    location: "تهران، سعادت‌آباد",
+                    area: "۱۴ متر طول",
+                    material: "فوق برجسته طرح چوب گردو + سوپرمات",
+                    countertop: "سنگ کورین طوسی",
+                    duration: "۱۵ روز کاری",
+                    price: "۱۱۲,۰۰۰,۰۰۰ تومان",
+                    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+                    extraImages: [],
+                    description: "ترکیب گرم چوب گردو با رنگ طوسی خنثی، دستگیره‌های مخفی آلومینیومی و جزیره مرکزی با فضای نشیمن چهار نفره."
+                },
+                {
+                    id: "p3",
+                    title: "پروژه تمام چوب بلوط عمارت فرمانیه",
+                    styleId: "wood",
+                    location: "تهران، فرمانیه",
+                    area: "۲۴ متر طول",
+                    material: "چوب بلوط طبیعی + روکش ملچ",
+                    countertop: "سنگ مرمر طبیعی",
+                    duration: "۳۰ روز کاری",
+                    price: "۳۴۰,۰۰۰,۰۰۰ تومان",
+                    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+                    extraImages: [],
+                    description: "اجرای تمام چوب با منبت‌کاری‌های ظریف هندسی ایرانی روی تاج کابینت و هود مخفی به همراه نورپردازی خطی گرم."
+                },
+                {
+                    id: "p4",
+                    title: "آشپزخانه مدرن سفید و طلایی انزو",
+                    styleId: "highgloss",
+                    location: "تهران، پاسداران",
+                    area: "۱۲ متر طول",
+                    material: "های‌گلاس ترک AGT + یراق برنزی",
+                    countertop: "کوارتز سفید برفی",
+                    duration: "۱۴ روز کاری",
+                    price: "۱۰۸,۰۰۰,۰۰۰ تومان",
+                    image: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1000&q=85",
+                    extraImages: [],
+                    description: "طراحی هوشمند برای حداکثر بهره‌وری از فضای آشپزخانه آپارتمانی با ایجاد حس روشنایی و وسعت مضاعف."
+                }
+            ],
+            testimonials: [
+                {
+                    id: "t1",
+                    name: "مهندس سهراب کاظمی",
+                    project: "کابینت نئوکلاسیک زعفرانیه",
+                    text: "دقت در اندازه‌گیری، کیفیت رنگ پلی‌اورتان و تحویل دقیقاً سر موعد قرارداد از ویژگی‌های عالی تیم کابینت جو بود. واقعاً از نتیجه کار لذت می‌بریم."
+                },
+                {
+                    id: "t2",
+                    name: "خانم دکتر مریم شریفی",
+                    project: "آشپزخانه مدرن چوب و سوپرمات",
+                    text: "طراحی سه‌بعدی اولیه دقیقاً همان چیزی شد که در نهایت در آشپزخانه ما اجرا شد. استفاده بهینه از کنج‌ها و کشوها بی‌نظیر است."
+                },
+                {
+                    id: "t3",
+                    name: "امیرحسین بهرامی",
+                    project: "بازسازی کامل آشپزخانه پاسداران",
+                    text: "برخورد حرفه‌ای تیم نصب و استفاده از یراق‌آلات اصلی باعث شد بعد از دو سال استفاده، کوچک‌ترین افتادگی در درب‌ها وجود نداشته باشد."
+                }
+            ],
+            faqs: [
+                {
+                    id: "f1",
+                    question: "مدت زمان طراحی تا تحویل و نصب کامل کابینت چقدر است؟",
+                    answer: "پس از اندازه‌گیری دقیق در محل، طراحی سه‌بعدی ظرف ۴۸ ساعت ارائه می‌شود. پس از تایید نهایی طرح، پروژه‌های مدرن و های‌گلاس بین ۱۲ تا ۱۶ روز کاری و پروژه‌های نئوکلاسیک و تمام چوب بین ۲۰ تا ۳۰ روز کاری نصب و تحویل می‌گردند."
+                },
+                {
+                    id: "f2",
+                    question: "شرایط پرداخت اقساطی برای پروژه‌ها چگونه است؟",
+                    answer: "۵۰ درصد مبلغ قرارداد هنگام شروع برش و تامین متریال، ۳۰ درصد پس از اتمام ساخت در کارگاه و پیش از ارسال، و ۲۰ درصد نهایی پس از نصب کامل و رضایت کارفرما دریافت می‌شود."
+                },
+                {
+                    id: "f3",
+                    question: "تفاوت متراژ زمینی و هوایی در محاسبه قیمت چگونه است؟",
+                    answer: "طبق استاندارد اتحادیه، هر یک متر طول کابینت کامل (شامل یک متر زمینی با عمق ۶۰ سانتی‌متر و یک متر هوایی با ارتفاع ۷۰ سانتی‌متر) یک متر استاندارد محاسبه می‌شود که ۶۰٪ آن سهم زمینی و ۴۰٪ سهم هوایی است."
+                },
+                {
+                    id: "f4",
+                    question: "گارانتی ۶۰ ماهه کابینت جو شامل چه مواردی می‌شود؟",
+                    answer: "تمامی لولاها، ریل‌های کشو، جک‌های آرام‌بند، کیفیت روکش و رنگ پلی‌اورتان در برابر تغییر رنگ، پوسته‌شدن و افتادگی درب‌ها به مدت ۵ سال (۶۰ ماه) دارای ضمانت کتبی بی‌قید و شرط هستند."
+                }
+            ],
+            inquiries: []
+        };
+
+        // =========================================================================
+        // مدیریت وضعیت و ذخیره‌سازی (State Management)
+        // =========================================================================
+        const STORAGE_KEY = "cabinet_joo_v3_clean";
+        let appData = loadAppData();
+        let isAdminLoggedIn = sessionStorage.getItem("cj_admin_active") === "true";
+        let isLiveEdit = false;
+        let activePortfolioFilter = "all";
+        let selectedCalcStyle = appData.styles[0]?.id || "modern";
+        let selectedCalcCounter = appData.countertops[0]?.id || "hpl";
+        let selectedVisCab = appData.visualizer.cabinetColors[0]?.id || "vc1";
+        let selectedVisCnt = appData.visualizer.counterColors[0]?.id || "vct1";
+        let activeModalProject = null;
+        let activeLiveEditPath = null;
+
+        function loadAppData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+                        ...parsed
+                    };
+                }
+            } catch (err) {
+                console.warn("Storage reset due to error:", err);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveAppData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (err) {
+                showToast("خطا در ذخیره اطلاعات! حجم تصویر بسیار زیاد است.");
+            }
+        }
+
+        // =========================================================================
+        // رندر کامل بخش‌های سایت
+        // =========================================================================
+        function renderSite() {
+            applyThemeColors();
+            renderTextsAndHero();
+            renderStyles();
+            renderPortfolio();
+            renderVisualizer();
+            renderBeforeAfter();
+            renderCalculator();
+            renderAboutAndTestimonials();
+            renderFaqs();
+            renderContactAndFooter();
+            syncAdminState();
+            lucide.createIcons();
+        }
+
+        function applyThemeColors() {
+            const root = document.documentElement;
+            root.style.setProperty("--color-primary", appData.theme.primary);
+            root.style.setProperty("--color-secondary", appData.theme.secondary);
+            root.style.setProperty("--color-accent", appData.theme.accent);
+            root.style.setProperty("--color-bg", appData.theme.bg);
+        }
+
+        function renderTextsAndHero() {
+            document.getElementById("headerBrandName").textContent = appData.site.name;
+            document.getElementById("headerBrandTagline").textContent = appData.site.tagline;
+            document.getElementById("heroBadge").textContent = appData.hero.badge;
+            document.getElementById("heroTitle").textContent = appData.hero.title;
+            document.getElementById("heroSubtitle").textContent = appData.hero.subtitle;
+            document.getElementById("statProjects").textContent = appData.hero.stat1Num;
+            document.getElementById("statProjectsLabel").textContent = appData.hero.stat1Label;
+            document.getElementById("statYears").textContent = appData.hero.stat2Num;
+            document.getElementById("statYearsLabel").textContent = appData.hero.stat2Label;
+            document.getElementById("statWarranty").textContent = appData.hero.stat3Num;
+            document.getElementById("statWarrantyLabel").textContent = appData.hero.stat3Label;
+            document.getElementById("heroMainImage").src = appData.hero.image;
+            document.getElementById("stylesHeading").textContent = appData.sections.stylesTitle;
+            document.getElementById("stylesSubheading").textContent = appData.sections.stylesSubtitle;
+            document.getElementById("portfolioHeading").textContent = appData.sections.portfolioTitle;
+        }
+
+        function renderStyles() {
+            const grid = document.getElementById("stylesGrid");
+            grid.innerHTML = appData.styles.map(st => `
+                <div class="bg-cream p-6 rounded-3xl border border-walnut-200 hover:border-theme-primary/50 hover:shadow-lg transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-walnut-200 text-theme-primary flex items-center justify-center mb-4 group-hover:bg-theme-primary group-hover:text-white transition">
+                            <i data-lucide="${st.icon || 'layers'}" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-black text-lg text-walnut-900">${st.name}</h3>
+                        <p class="text-xs sm:text-sm text-walnut-600 mt-2 leading-relaxed">${st.desc}</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-walnut-200/80 flex items-center justify-between">
+                        <span class="text-[11px] text-walnut-500">شروع قیمت هر متر:</span>
+                        <span class="text-xs font-black text-theme-primary">${Number(st.pricePerMeter).toLocaleString('fa-IR')} تومان</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // پر کردن سلکت سبک در فرم تماس
+            const contactSelect = document.getElementById("contactStyleSelect");
+            if (contactSelect) {
+                contactSelect.innerHTML = appData.styles.map(s => `<option value="${s.name}">${s.name}</option>`).join('') + `<option value="سایر / مشاوره عمومی">سایر / نیاز به مشاوره دارم</option>`;
+            }
+        }
+
+        function renderPortfolio() {
+            // فیلترها
+            const filtersBox = document.getElementById("portfolioFilters");
+            const filterItems = [{ id: "all", name: "همه پروژه‌ها" }, ...appData.styles];
+            filtersBox.innerHTML = filterItems.map(f => {
+                const active = activePortfolioFilter === f.id;
+                return `
+                    <button onclick="setPortfolioFilter('${f.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-theme-secondary text-white shadow' : 'bg-white text-walnut-700 border border-walnut-200 hover:bg-walnut-100'}">
+                        ${f.name}
+                    </button>
+                `;
+            }).join('');
+
+            // کارت‌ها
+            const filtered = activePortfolioFilter === "all"
+                ? appData.projects
+                : appData.projects.filter(p => p.styleId === activePortfolioFilter);
+
+            const grid = document.getElementById("portfolioGrid");
+            const emptyBox = document.getElementById("emptyPortfolioBox");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyBox.classList.remove("hidden");
+                return;
+            }
+            emptyBox.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(proj => {
+                const styleObj = appData.styles.find(s => s.id === proj.styleId);
+                return `
+                    <div onclick="openProjectModal('${proj.id}')" class="bg-white rounded-3xl overflow-hidden border border-walnut-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group flex flex-col">
+                        <div class="relative aspect-[4/3] overflow-hidden bg-walnut-200">
+                            <img src="${proj.image}" 
+                                 onerror="this.src='https://placehold.co/800x600/3E2723/FAF7F2?text=Cabinet+Joo'"
+                                 alt="${proj.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 right-3.5 bg-walnut-950/85 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                                ${styleObj ? styleObj.name : 'سفارشی'}
+                            </span>
+                            ${(proj.extraImages && proj.extraImages.length > 0) ? `
+                                <span class="absolute bottom-3 left-3 bg-white/90 text-walnut-900 text-[10px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow">
+                                    <i data-lucide="images" class="w-3 h-3 text-theme-primary"></i>
+                                    <span>${proj.extraImages.length + 1} تصویر</span>
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center gap-1.5 text-[11px] text-walnut-500 font-semibold mb-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-theme-primary"></i>
+                                    <span>${proj.location}</span>
+                                    <span>•</span>
+                                    <span>${proj.area}</span>
+                                </div>
+                                <h3 class="font-black text-base sm:text-lg text-walnut-900 group-hover:text-theme-primary transition">${proj.title}</h3>
+                                <p class="text-xs text-walnut-600 mt-1.5 line-clamp-2 leading-relaxed">${proj.description}</p>
+                            </div>
+                            <div class="pt-3 border-t border-walnut-100 flex items-center justify-between">
+                                <span class="text-xs font-black text-theme-secondary">${proj.price}</span>
+                                <span class="text-xs font-bold text-theme-primary flex items-center gap-1">
+                                    <span>جزئیات پروژه</span>
+                                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setPortfolioFilter(filterId) {
+            activePortfolioFilter = filterId;
+            renderPortfolio();
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // شبیه‌ساز زنده رنگ و متریال
+        // =========================================================================
+        function renderVisualizer() {
+            const cabList = appData.visualizer.cabinetColors;
+            const cntList = appData.visualizer.counterColors;
+
+            if (!cabList.some(c => c.id === selectedVisCab) && cabList.length) selectedVisCab = cabList[0].id;
+            if (!cntList.some(c => c.id === selectedVisCnt) && cntList.length) selectedVisCnt = cntList[0].id;
+
+            const activeCab = cabList.find(c => c.id === selectedVisCab) || cabList[0];
+            const activeCnt = cntList.find(c => c.id === selectedVisCnt) || cntList[0];
+
+            if (activeCab) {
+                document.querySelectorAll(".svg-cab-part").forEach(el => el.setAttribute("fill", activeCab.hex));
+                document.getElementById("visCabLabel").textContent = activeCab.name;
+                document.getElementById("visCabDot").style.backgroundColor = activeCab.hex;
+            }
+            if (activeCnt) {
+                document.querySelectorAll(".svg-counter-part").forEach(el => el.setAttribute("fill", activeCnt.hex));
+                document.getElementById("visCntLabel").textContent = activeCnt.name;
+            }
+
+            document.getElementById("visCabSwatches").innerHTML = cabList.map(c => {
+                const active = c.id === selectedVisCab;
+                return `
+                    <button type="button" onclick="selectVisCab('${c.id}')" class="flex items-center gap-2 p-2.5 rounded-xl border text-right transition ${active ? 'bg-white border-theme-primary ring-2 ring-theme-primary/25 shadow-sm' : 'bg-white/70 border-walnut-200 hover:bg-white'}">
+                        <span class="w-5 h-5 rounded-md shrink-0 border border-black/15" style="background-color:${c.hex};"></span>
+                        <span class="text-xs font-bold text-walnut-900 truncate">${c.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById("visCntSwatches").innerHTML = cntList.map(c => {
+                const active = c.id === selectedVisCnt;
+                return `
+                    <button type="button" onclick="selectVisCnt('${c.id}')" class="flex items-center gap-2 p-2.5 rounded-xl border text-right transition ${active ? 'bg-white border-theme-accent ring-2 ring-theme-accent/25 shadow-sm' : 'bg-white/70 border-walnut-200 hover:bg-white'}">
+                        <span class="w-5 h-5 rounded-md shrink-0 border border-black/15" style="background-color:${c.hex};"></span>
+                        <span class="text-xs font-bold text-walnut-900 truncate">${c.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectVisCab(id) {
+            selectedVisCab = id;
+            renderVisualizer();
+        }
+
+        function selectVisCnt(id) {
+            selectedVisCnt = id;
+            renderVisualizer();
+        }
+
+        function applyVisualizerToContact() {
+            const cab = appData.visualizer.cabinetColors.find(c => c.id === selectedVisCab);
+            const cnt = appData.visualizer.counterColors.find(c => c.id === selectedVisCnt);
+            if (cab && cnt) {
+                document.getElementById("contactMessage").value = `سلام، مایل به دریافت مشاوره و استعلام قیمت برای اجرای کابینت با ترکیب رنگ «${cab.name}» و صفحه کانترتاپ «${cnt.name}» هستم.`;
+            }
+        }
+
+        // =========================================================================
+        // اسلایدر قبل و بعد بازسازی
+        // =========================================================================
+        function renderBeforeAfter() {
+            const ba = appData.beforeAfter;
+            document.getElementById("baTitle").textContent = ba.title;
+            document.getElementById("baDesc").textContent = ba.description;
+            document.getElementById("baBeforeText").textContent = ba.beforeLabel;
+            document.getElementById("baAfterText").textContent = ba.afterLabel;
+            document.getElementById("baBeforeImg").src = ba.beforeImage;
+            document.getElementById("baAfterImg").src = ba.afterImage;
+        }
+
+        function setupBeforeAfterEvents() {
+            const box = document.getElementById("baContainer");
+            const beforeLayer = document.getElementById("baBeforeLayer");
+            const divider = document.getElementById("baDivider");
+            if (!box) return;
+
+            let dragging = false;
+            const move = (clientX) => {
+                const rect = box.getBoundingClientRect();
+                let pos = clientX - rect.left;
+                pos = Math.max(0, Math.min(pos, rect.width));
+                const pct = (pos / rect.width) * 100;
+                beforeLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+                divider.style.left = `${pct}%`;
+            };
+
+            box.addEventListener("mousedown", (e) => { dragging = true; move(e.clientX); });
+            window.addEventListener("mouseup", () => { dragging = false; });
+            window.addEventListener("mousemove", (e) => { if (dragging) move(e.clientX); });
+
+            box.addEventListener("touchstart", (e) => { dragging = true; move(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener("touchend", () => { dragging = false; });
+            window.addEventListener("touchmove", (e) => { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+        }
+
+        // =========================================================================
+        // محاسبه‌گر هوشمند قیمت
+        // =========================================================================
+        function renderCalculator() {
+            if (!appData.styles.some(s => s.id === selectedCalcStyle) && appData.styles.length) {
+                selectedCalcStyle = appData.styles[0].id;
+            }
+            if (!appData.countertops.some(c => c.id === selectedCalcCounter) && appData.countertops.length) {
+                selectedCalcCounter = appData.countertops[0].id;
+            }
+
+            document.getElementById("calcStyleButtons").innerHTML = appData.styles.map(st => {
+                const active = st.id === selectedCalcStyle;
+                return `
+                    <button type="button" onclick="selectCalcStyle('${st.id}')" class="p-3 rounded-xl border text-right transition ${active ? 'bg-theme-secondary text-white border-theme-secondary shadow' : 'bg-white text-walnut-800 border-walnut-200 hover:bg-walnut-100'}">
+                        <span class="block text-xs font-black">${st.name}</span>
+                        <span class="block text-[10px] opacity-80 mt-0.5">${(st.pricePerMeter / 1000000).toFixed(1)} م / متر</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById("calcCounterButtons").innerHTML = appData.countertops.map(ct => {
+                const active = ct.id === selectedCalcCounter;
+                return `
+                    <button type="button" onclick="selectCalcCounter('${ct.id}')" class="p-3 rounded-xl border text-right transition ${active ? 'bg-theme-primary text-white border-theme-primary shadow' : 'bg-white text-walnut-800 border-walnut-200 hover:bg-walnut-100'}">
+                        <span class="block text-xs font-bold">${ct.name}</span>
+                        <span class="block text-[10px] opacity-80 mt-0.5">+${(ct.pricePerMeter / 1000000).toFixed(1)} م / متر</span>
+                    </button>
+                `;
+            }).join('');
+
+            calculatePrice();
+        }
+
+        function selectCalcStyle(id) {
+            selectedCalcStyle = id;
+            renderCalculator();
+        }
+
+        function selectCalcCounter(id) {
+            selectedCalcCounter = id;
+            renderCalculator();
+        }
+
+        function calculatePrice() {
+            const baseM = parseFloat(document.getElementById("baseMeterInput").value) || 0;
+            const wallM = parseFloat(document.getElementById("wallMeterInput").value) || 0;
+            document.getElementById("baseMeterDisplay").textContent = `${baseM} متر`;
+            document.getElementById("wallMeterDisplay").textContent = `${wallM} متر`;
+
+            const styleObj = appData.styles.find(s => s.id === selectedCalcStyle) || appData.styles[0];
+            const counterObj = appData.countertops.find(c => c.id === selectedCalcCounter) || appData.countertops[0];
+            const bodyMult = parseFloat(document.getElementById("calcBodySelect").value) || 1;
+            const hwMult = parseFloat(document.getElementById("calcHardwareSelect").value) || 1;
+
+            // طبق استاندارد اتحادیه: زمینی ۶۰٪ قیمت متر استاندارد، هوایی ۴۰٪ قیمت متر استاندارد
+            const effectiveMeters = (baseM * 0.6) + (wallM * 0.4);
+            const cabCost = effectiveMeters * styleObj.pricePerMeter * bodyMult * hwMult;
+            const counterCost = baseM * counterObj.pricePerMeter;
+            const total = Math.round((cabCost + counterCost) / 100000) * 100000;
+
+            document.getElementById("calcTotalPriceText").textContent = `${total.toLocaleString('fa-IR')} تومان`;
+            document.getElementById("calcSummaryLine").textContent = `${styleObj.name} • ${baseM} متر زمینی + ${wallM} متر هوایی`;
+        }
+
+        function submitCalculatorOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById("calcCustomerName").value.trim();
+            const phone = document.getElementById("calcCustomerPhone").value.trim();
+            const priceText = document.getElementById("calcTotalPriceText").textContent;
+            const summaryText = document.getElementById("calcSummaryLine").textContent;
+
+            appData.inquiries.unshift({
+                id: "inq_" + Date.now(),
+                type: "استعلام ماشین‌حساب",
+                name,
+                phone,
+                details: `${summaryText} | برآورد: ${priceText}`,
+                date: new Date().toLocaleDateString('fa-IR'),
+                status: "new"
+            });
+            saveAppData();
+            syncAdminState();
+            e.target.reset();
+            showToast("استعلام قیمت شما با موفقیت ثبت شد! کارشناسان ما به‌زودی تماس می‌گیرند.");
+        }
+
+        // =========================================================================
+        // درباره ما، نظرات، سوالات متداول، تماس و فوتر
+        // =========================================================================
+        function renderAboutAndTestimonials() {
+            document.getElementById("aboutTitle").textContent = appData.about.title;
+            document.getElementById("aboutDesc").textContent = appData.about.description;
+            document.getElementById("aboutImage").src = appData.about.image;
+
+            document.getElementById("testimonialsGrid").innerHTML = appData.testimonials.map(t => `
+                <div class="bg-white p-6 rounded-3xl border border-walnut-200 shadow-sm space-y-4">
+                    <div class="flex items-center gap-1 text-saffron-500">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-walnut-700 leading-relaxed">«${t.text}»</p>
+                    <div class="pt-3 border-t border-walnut-100">
+                        <strong class="block text-sm text-walnut-900">${t.name}</strong>
+                        <span class="text-[11px] text-theme-primary font-semibold">${t.project}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFaqs() {
+            document.getElementById("faqList").innerHTML = appData.faqs.map((f, idx) => `
+                <div class="bg-cream rounded-2xl border border-walnut-200 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-right flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-walnut-900 hover:bg-walnut-100/60 transition">
+                        <span>${f.question}</span>
+                        <i id="faq-chev-${idx}" data-lucide="chevron-down" class="w-5 h-5 text-theme-primary shrink-0 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-${idx}" class="hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-walnut-700 leading-relaxed border-t border-walnut-200/70">
+                        ${f.answer}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(idx) {
+            const ans = document.getElementById(`faq-ans-${idx}`);
+            const chev = document.getElementById(`faq-chev-${idx}`);
+            const hidden = ans.classList.contains("hidden");
+            ans.classList.toggle("hidden", !hidden);
+            chev.style.transform = hidden ? "rotate(180deg)" : "rotate(0deg)";
+        }
+
+        function renderContactAndFooter() {
+            document.getElementById("contactPhone1").textContent = appData.site.phone1;
+            document.getElementById("contactPhone2").textContent = appData.site.phone2;
+            document.getElementById("contactAddress").textContent = appData.site.address;
+            document.getElementById("contactHours").textContent = appData.site.workingHours;
+            document.getElementById("footerBrandName").textContent = appData.site.name;
+            document.getElementById("footerAbout").textContent = appData.site.footerAbout;
+            document.getElementById("footerCopyright").textContent = appData.site.copyright;
+            document.getElementById("socialInstagram").href = appData.site.instagram;
+            document.getElementById("socialTelegram").href = appData.site.telegram;
+            document.getElementById("socialWhatsapp").href = appData.site.whatsapp;
+            document.getElementById("floatWaBtn").href = appData.site.whatsapp;
+            document.getElementById("floatCallBtn").href = "tel:" + appData.site.phone1.replace(/[^0-9+]/g, '');
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById("contactName").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+            const style = document.getElementById("contactStyleSelect").value;
+            const city = document.getElementById("contactCity").value.trim();
+            const msg = document.getElementById("contactMessage").value.trim();
+
+            appData.inquiries.unshift({
+                id: "inq_" + Date.now(),
+                type: "فرم مشاوره تماس",
+                name,
+                phone,
+                details: `سبک: ${style} | شهر: ${city || '-'} | پیام: ${msg || '-'}`,
+                date: new Date().toLocaleDateString('fa-IR'),
+                status: "new"
+            });
+            saveAppData();
+            syncAdminState();
+            e.target.reset();
+            showToast("درخواست مشاوره شما ثبت شد. سپاس از اعتماد شما!");
+        }
+
+        // =========================================================================
+        // مودال جزئیات پروژه
+        // =========================================================================
+        function openProjectModal(projId) {
+            const proj = appData.projects.find(p => p.id === projId);
+            if (!proj) return;
+            activeModalProject = proj;
+            const styleObj = appData.styles.find(s => s.id === proj.styleId);
+
+            document.getElementById("modalProjMainImg").src = proj.image;
+            document.getElementById("modalProjStyleBadge").textContent = styleObj ? styleObj.name : "سفارشی";
+            document.getElementById("modalProjTitle").textContent = proj.title;
+            document.querySelector("#modalProjLocation span").textContent = proj.location;
+            document.getElementById("modalProjPrice").textContent = proj.price;
+            document.getElementById("modalProjArea").textContent = proj.area;
+            document.getElementById("modalProjMaterial").textContent = proj.material;
+            document.getElementById("modalProjCounter").textContent = proj.countertop;
+            document.getElementById("modalProjDuration").textContent = proj.duration;
+            document.getElementById("modalProjDesc").textContent = proj.description;
+
+            const imgs = [proj.image, ...(proj.extraImages || [])].filter(Boolean);
+            const thumbs = document.getElementById("modalProjThumbs");
+            if (imgs.length > 1) {
+                thumbs.classList.remove("hidden");
+                thumbs.innerHTML = imgs.map(url => `
+                    <button type="button" onclick="document.getElementById('modalProjMainImg').src='${url}'" class="w-16 h-12 rounded-xl overflow-hidden border-2 border-white/40 hover:border-saffron-400 shrink-0 transition">
+                        <img src="${url}" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+            } else {
+                thumbs.classList.add("hidden");
+            }
+
+            document.getElementById("projectModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            document.getElementById("projectModal").classList.add("hidden");
+        }
+
+        function orderSimilarFromModal() {
+            if (activeModalProject) {
+                document.getElementById("contactMessage").value = `سلام، درخواست استعلام قیمت و مشاوره برای اجرای طرحی مشابه پروژه «${activeModalProject.title}» (${activeModalProject.area}) را دارم.`;
+            }
+            closeProjectModal();
+        }
+
+        // =========================================================================
+        // سیستم ورود و پنل مدیریت بدون نیاز به کدنویسی (No-Code CMS)
+        // =========================================================================
+        function handleAdminTrigger() {
+            if (isAdminLoggedIn) {
+                openAdminDrawer();
+            } else {
+                document.getElementById("adminLoginModal").classList.remove("hidden");
+                document.getElementById("adminPasswordInput").focus();
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById("adminLoginModal").classList.add("hidden");
+        }
+
+        function verifyAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById("adminPasswordInput").value;
+            if (pass === appData.adminPassword) {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem("cj_admin_active", "true");
+                document.getElementById("adminPasswordInput").value = "";
+                closeAdminLoginModal();
+                syncAdminState();
+                openAdminDrawer();
+                showToast("خوش آمدید! وارد پنل مدیریت «کابینت جو» شدید.");
+            } else {
+                showToast("رمز عبور اشتباه است! رمز پیش‌فرض 1234 می‌باشد.");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            isLiveEdit = false;
+            document.body.classList.remove("live-edit-active");
+            sessionStorage.removeItem("cj_admin_active");
+            closeAdminDrawer();
+            syncAdminState();
+            showToast("از پنل مدیریت خارج شدید.");
+        }
+
+        function syncAdminState() {
+            const bar = document.getElementById("adminFloatingBar");
+            const dot = document.getElementById("minimalAdminDot");
+            const icon = document.getElementById("minimalAdminIcon");
+            const unread = appData.inquiries.filter(i => i.status === "new").length;
+
+            if (isAdminLoggedIn) {
+                bar.classList.remove("hidden");
+                dot.classList.remove("hidden");
+                icon.setAttribute("data-lucide", "sliders");
+            } else {
+                bar.classList.add("hidden");
+                dot.classList.add("hidden");
+                icon.setAttribute("data-lucide", "lock");
+            }
+
+            const b1 = document.getElementById("headerUnreadBadge");
+            const b2 = document.getElementById("cmsTabUnreadBadge");
+            [b1, b2].forEach(b => {
+                if (!b) return;
+                if (unread > 0) {
+                    b.textContent = unread;
+                    b.classList.remove("hidden");
+                } else {
+                    b.classList.add("hidden");
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // ویرایش زنده روی صفحه (Live Text Editing)
+        function toggleLiveEditMode() {
+            isLiveEdit = !isLiveEdit;
+            document.body.classList.toggle("live-edit-active", isLiveEdit);
+            document.getElementById("liveEditBadge").classList.toggle("hidden", !isLiveEdit);
+            showToast(isLiveEdit ? "حالت ویرایش زنده فعال شد: روی هر تیتر یا متن کلیک کنید." : "حالت ویرایش زنده غیرفعال شد.");
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!isLiveEdit || !isAdminLoggedIn) return;
+            const target = e.target.closest("[data-editable]");
+            if (target) {
+                e.preventDefault();
+                e.stopPropagation();
+                activeLiveEditPath = target.getAttribute("data-editable");
+                document.getElementById("liveTextArea").value = target.textContent.trim();
+                document.getElementById("liveTextModal").classList.remove("hidden");
+            }
+        });
+
+        function closeLiveTextModal() {
+            document.getElementById("liveTextModal").classList.add("hidden");
+            activeLiveEditPath = null;
+        }
+
+        function saveLiveTextEdit() {
+            if (!activeLiveEditPath) return;
+            const val = document.getElementById("liveTextArea").value.trim();
+            const [objKey, propKey] = activeLiveEditPath.split(".");
+            if (appData[objKey] && propKey in appData[objKey]) {
+                appData[objKey][propKey] = val;
+                saveAppData();
+                renderSite();
+                showToast("متن با موفقیت ویرایش و ذخیره شد.");
+            }
+            closeLiveTextModal();
+        }
+
+        // داشبورد جامع CMS
+        function openAdminDrawer() {
+            populateCmsForms();
+            document.getElementById("adminDashboardModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeAdminDrawer() {
+            document.getElementById("adminDashboardModal").classList.add("hidden");
+        }
+
+        function switchCmsTab(tabName) {
+            document.querySelectorAll(".cms-tab-panel").forEach(p => p.classList.add("hidden"));
+            document.getElementById(`cms-tab-${tabName}`).classList.remove("hidden");
+
+            document.querySelectorAll(".cms-tab-btn").forEach(b => {
+                b.classList.remove("bg-theme-primary", "text-white");
+                b.classList.add("text-walnut-700", "hover:bg-walnut-100");
+            });
+            const activeBtn = document.getElementById(`cms-btn-${tabName}`);
+            activeBtn.classList.add("bg-theme-primary", "text-white");
+            activeBtn.classList.remove("text-walnut-700", "hover:bg-walnut-100");
+            lucide.createIcons();
+        }
+
+        function populateCmsForms() {
+            // پر کردن سلکت سبک در فرم پروژه
+            document.getElementById("pStyle").innerHTML = appData.styles.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+            // تنظیمات قبل و بعد
+            document.getElementById("cmsBaTitle").value = appData.beforeAfter.title;
+            document.getElementById("cmsBaDesc").value = appData.beforeAfter.description;
+            document.getElementById("cmsBaBeforeImg").value = appData.beforeAfter.beforeImage;
+            document.getElementById("cmsBaAfterImg").value = appData.beforeAfter.afterImage;
+
+            // تنظیمات کلی
+            document.getElementById("setBrandName").value = appData.site.name;
+            document.getElementById("setPhone1").value = appData.site.phone1;
+            document.getElementById("setPhone2").value = appData.site.phone2;
+            document.getElementById("setAddress").value = appData.site.address;
+            document.getElementById("setHeroImg").value = appData.hero.image;
+            document.getElementById("setColorPrimary").value = appData.theme.primary;
+            document.getElementById("setColorSecondary").value = appData.theme.secondary;
+            document.getElementById("setColorAccent").value = appData.theme.accent;
+            document.getElementById("setAdminPass").value = appData.adminPassword;
+
+            renderCmsProjectsList();
+            renderCmsVisCabList();
+            renderCmsPricingLists();
+            renderCmsFaqAndTestimonials();
+            renderCmsInquiriesList();
+        }
+
+        // مدیریت پروژه‌ها در CMS
+        function renderCmsProjectsList() {
+            document.getElementById("adminProjectsList").innerHTML = appData.projects.map(p => `
+                <div class="bg-white p-3.5 rounded-2xl border border-walnut-200 flex items-center gap-3">
+                    <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/3E2723/FFF?text=CJ'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-xs text-walnut-900 truncate">${p.title}</h5>
+                        <span class="text-[11px] text-walnut-500 block">${p.location} • ${p.price}</span>
+                    </div>
+                    <div class="flex gap-1">
+                        <button onclick="openProjectForm('${p.id}')" class="p-2 text-theme-primary hover:bg-turquoise-50 rounded-lg" title="ویرایش"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                        <button onclick="deleteProjectItem('${p.id}')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openProjectForm(projId = null) {
+            const box = document.getElementById("projectEditorBox");
+            box.classList.remove("hidden");
+            if (projId) {
+                const p = appData.projects.find(item => item.id === projId);
+                document.getElementById("projFormTitle").textContent = "ویرایش نمونه کار";
+                document.getElementById("editProjId").value = p.id;
+                document.getElementById("pTitle").value = p.title;
+                document.getElementById("pStyle").value = p.styleId;
+                document.getElementById("pLocation").value = p.location;
+                document.getElementById("pArea").value = p.area;
+                document.getElementById("pMaterial").value = p.material;
+                document.getElementById("pCounter").value = p.countertop;
+                document.getElementById("pDuration").value = p.duration;
+                document.getElementById("pPrice").value = p.price;
+                document.getElementById("pImage").value = p.image;
+                document.getElementById("pExtraImages").value = (p.extraImages || []).join("\n");
+                document.getElementById("pDesc").value = p.description;
+            } else {
+                document.getElementById("projFormTitle").textContent = "افزودن نمونه کار جدید";
+                document.getElementById("editProjId").value = "";
+                document.getElementById("pTitle").value = "";
+                document.getElementById("pLocation").value = "تهران";
+                document.getElementById("pArea").value = "۱۵ متر طول";
+                document.getElementById("pMaterial").value = "MDF درجه یک";
+                document.getElementById("pCounter").value = "سنگ کوارتز";
+                document.getElementById("pDuration").value = "۱۵ روز کاری";
+                document.getElementById("pPrice").value = "۱۲۰,۰۰۰,۰۰۰ تومان";
+                document.getElementById("pImage").value = "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85";
+                document.getElementById("pExtraImages").value = "";
+                document.getElementById("pDesc").value = "";
+            }
+        }
+
+        function closeProjectForm() {
+            document.getElementById("projectEditorBox").classList.add("hidden");
+        }
+
+        function saveProjectItem(e) {
+            e.preventDefault();
+            const id = document.getElementById("editProjId").value;
+            const obj = {
+                id: id || "p_" + Date.now(),
+                title: document.getElementById("pTitle").value.trim(),
+                styleId: document.getElementById("pStyle").value,
+                location: document.getElementById("pLocation").value.trim(),
+                area: document.getElementById("pArea").value.trim(),
+                material: document.getElementById("pMaterial").value.trim(),
+                countertop: document.getElementById("pCounter").value.trim(),
+                duration: document.getElementById("pDuration").value.trim(),
+                price: document.getElementById("pPrice").value.trim(),
+                image: document.getElementById("pImage").value.trim() || "https://placehold.co/800x600/3E2723/FAF7F2?text=Cabinet+Joo",
+                extraImages: document.getElementById("pExtraImages").value.split("\n").map(s => s.trim()).filter(Boolean),
+                description: document.getElementById("pDesc").value.trim()
+            };
+
+            if (id) {
+                const idx = appData.projects.findIndex(p => p.id === id);
+                if (idx !== -1) appData.projects[idx] = obj;
+            } else {
+                appData.projects.unshift(obj);
+            }
+            saveAppData();
+            closeProjectForm();
+            renderCmsProjectsList();
+            renderSite();
+            showToast("نمونه کار با موفقیت ذخیره شد.");
+        }
+
+        function deleteProjectItem(id) {
+            appData.projects = appData.projects.filter(p => p.id !== id);
+            saveAppData();
+            renderCmsProjectsList();
+            renderSite();
+            showToast("نمونه کار حذف شد.");
+        }
+
+        // آپلود تصویر محلی و فشرده‌سازی خودکار
+        function uploadImageToInput(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const max = 900;
+                    let w = img.width, h = img.height;
+                    if (w > max || h > max) {
+                        if (w > h) { h = Math.round(h * max / w); w = max; }
+                        else { w = Math.round(w * max / h); h = max; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    document.getElementById(targetInputId).value = canvas.toDataURL("image/jpeg", 0.78);
+                    showToast("تصویر با موفقیت بارگذاری شد.");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // تنظیمات شبیه‌ساز و قبل/بعد
+        function saveBeforeAfterSettings(e) {
+            e.preventDefault();
+            appData.beforeAfter.title = document.getElementById("cmsBaTitle").value;
+            appData.beforeAfter.description = document.getElementById("cmsBaDesc").value;
+            appData.beforeAfter.beforeImage = document.getElementById("cmsBaBeforeImg").value;
+            appData.beforeAfter.afterImage = document.getElementById("cmsBaAfterImg").value;
+            saveAppData();
+            renderSite();
+            showToast("تغییرات بخش قبل و بعد ذخیره شد.");
+        }
+
+        function renderCmsVisCabList() {
+            document.getElementById("adminVisCabList").innerHTML = appData.visualizer.cabinetColors.map(c => `
+                <div class="flex items-center justify-between bg-cream p-2.5 rounded-xl border border-walnut-200">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded" style="background:${c.hex};"></span>
+                        <span class="text-xs font-bold">${c.name}</span>
+                    </div>
+                    ${appData.visualizer.cabinetColors.length > 1 ? `<button onclick="deleteVisCabColor('${c.id}')" class="text-red-600 text-xs">حذف</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function addVisCabColor(e) {
+            e.preventDefault();
+            appData.visualizer.cabinetColors.push({
+                id: "vc_" + Date.now(),
+                name: document.getElementById("newCabColorName").value.trim(),
+                hex: document.getElementById("newCabColorHex").value
+            });
+            saveAppData();
+            e.target.reset();
+            renderCmsVisCabList();
+            renderSite();
+            showToast("رنگ کابینت جدید اضافه شد.");
+        }
+
+        function deleteVisCabColor(id) {
+            appData.visualizer.cabinetColors = appData.visualizer.cabinetColors.filter(c => c.id !== id);
+            saveAppData();
+            renderCmsVisCabList();
+            renderSite();
+        }
+
+        // تعرفه‌های ماشین‌حساب در CMS
+        function renderCmsPricingLists() {
+            document.getElementById("adminStylesPricingList").innerHTML = appData.styles.map((s, i) => `
+                <div class="flex items-center justify-between gap-3 bg-cream p-3 rounded-xl border border-walnut-200">
+                    <span class="text-xs font-bold text-walnut-900">${s.name}</span>
+                    <input type="number" value="${s.pricePerMeter}" onchange="updateStylePrice(${i}, this.value)" dir="ltr" class="w-36 bg-white border border-walnut-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-left">
+                </div>
+            `).join('');
+
+            document.getElementById("adminCountersPricingList").innerHTML = appData.countertops.map((c, i) => `
+                <div class="flex items-center justify-between gap-3 bg-cream p-3 rounded-xl border border-walnut-200">
+                    <span class="text-xs font-bold text-walnut-900">${c.name}</span>
+                    <input type="number" value="${c.pricePerMeter}" onchange="updateCounterPrice(${i}, this.value)" dir="ltr" class="w-36 bg-white border border-walnut-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-left">
+                </div>
+            `).join('');
+        }
+
+        function updateStylePrice(idx, val) {
+            appData.styles[idx].pricePerMeter = Number(val) || 0;
+            saveAppData();
+            renderSite();
+            showToast("تعرفه سبک به‌روزرسانی شد.");
+        }
+
+        function updateCounterPrice(idx, val) {
+            appData.countertops[idx].pricePerMeter = Number(val) || 0;
+            saveAppData();
+            renderSite();
+            showToast("تعرفه صفحه به‌روزرسانی شد.");
+        }
+
+        // سوالات متداول و نظرات در CMS
+        function renderCmsFaqAndTestimonials() {
+            document.getElementById("adminFaqList").innerHTML = appData.faqs.map(f => `
+                <div class="flex items-start justify-between gap-3 bg-cream p-3 rounded-xl border border-walnut-200">
+                    <div>
+                        <strong class="text-xs text-walnut-900 block">${f.question}</strong>
+                        <p class="text-[11px] text-walnut-600 mt-1">${f.answer}</p>
+                    </div>
+                    <button onclick="deleteFaq('${f.id}')" class="text-red-600 text-xs shrink-0">حذف</button>
+                </div>
+            `).join('');
+
+            document.getElementById("adminTestimonialsList").innerHTML = appData.testimonials.map(t => `
+                <div class="flex items-start justify-between gap-3 bg-cream p-3 rounded-xl border border-walnut-200">
+                    <div>
+                        <strong class="text-xs text-walnut-900 block">${t.name} (${t.project})</strong>
+                        <p class="text-[11px] text-walnut-600 mt-1">${t.text}</p>
+                    </div>
+                    <button onclick="deleteTestimonial('${t.id}')" class="text-red-600 text-xs shrink-0">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function addNewFaq(e) {
+            e.preventDefault();
+            appData.faqs.push({
+                id: "f_" + Date.now(),
+                question: document.getElementById("newFaqQ").value.trim(),
+                answer: document.getElementById("newFaqA").value.trim()
+            });
+            saveAppData();
+            e.target.reset();
+            renderCmsFaqAndTestimonials();
+            renderSite();
+            showToast("سوال متداول اضافه شد.");
+        }
+
+        function deleteFaq(id) {
+            appData.faqs = appData.faqs.filter(f => f.id !== id);
+            saveAppData();
+            renderCmsFaqAndTestimonials();
+            renderSite();
+        }
+
+        function addNewTestimonial(e) {
+            e.preventDefault();
+            appData.testimonials.unshift({
+                id: "t_" + Date.now(),
+                name: document.getElementById("newTestName").value.trim(),
+                project: document.getElementById("newTestProject").value.trim(),
+                text: document.getElementById("newTestText").value.trim()
+            });
+            saveAppData();
+            e.target.reset();
+            renderCmsFaqAndTestimonials();
+            renderSite();
+            showToast("نظر مشتری اضافه شد.");
+        }
+
+        function deleteTestimonial(id) {
+            appData.testimonials = appData.testimonials.filter(t => t.id !== id);
+            saveAppData();
+            renderCmsFaqAndTestimonials();
+            renderSite();
+        }
+
+        // صندوق پیام‌ها
+        function renderCmsInquiriesList() {
+            const box = document.getElementById("adminInquiriesList");
+            if (appData.inquiries.length === 0) {
+                box.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-walnut-200 text-center text-xs text-walnut-500">هنوز پیام یا استعلام قیمتی از سوی مشتریان ثبت نشده است.</div>`;
+                return;
+            }
+            box.innerHTML = appData.inquiries.map(inq => `
+                <div class="bg-white p-4 rounded-2xl border ${inq.status === 'new' ? 'border-theme-primary' : 'border-walnut-200'} space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-turquoise-50 text-theme-primary">${inq.type}</span>
+                            <strong class="text-xs text-walnut-900">${inq.name}</strong>
+                            <span class="text-xs font-bold text-walnut-700" dir="ltr">${inq.phone}</span>
+                        </div>
+                        <span class="text-[11px] text-walnut-400">${inq.date}</span>
+                    </div>
+                    <p class="text-xs text-walnut-700 bg-cream p-2.5 rounded-xl">${inq.details}</p>
+                </div>
+            `).join('');
+
+            // علامت‌گذاری به عنوان خوانده شده
+            appData.inquiries.forEach(i => i.status = "read");
+            saveAppData();
+            syncAdminState();
+        }
+
+        function clearAllInquiries() {
+            appData.inquiries = [];
+            saveAppData();
+            renderCmsInquiriesList();
+            syncAdminState();
+        }
+
+        // تنظیمات کلی
+        function saveGeneralSettings(e) {
+            e.preventDefault();
+            appData.site.name = document.getElementById("setBrandName").value;
+            appData.site.phone1 = document.getElementById("setPhone1").value;
+            appData.site.phone2 = document.getElementById("setPhone2").value;
+            appData.site.address = document.getElementById("setAddress").value;
+            appData.hero.image = document.getElementById("setHeroImg").value;
+            appData.theme.primary = document.getElementById("setColorPrimary").value;
+            appData.theme.secondary = document.getElementById("setColorSecondary").value;
+            appData.theme.accent = document.getElementById("setColorAccent").value;
+            const newPass = document.getElementById("setAdminPass").value.trim();
+            if (newPass) appData.adminPassword = newPass;
+
+            saveAppData();
+            renderSite();
+            showToast("تنظیمات سایت و رنگ‌بندی با موفقیت اعمال شد.");
+        }
+
+        function exportBackupJson() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "cabinet-joo-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function resetToFactoryDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveAppData();
+            renderSite();
+            populateCmsForms();
+            showToast("تمام اطلاعات سایت به حالت اولیه بازگردانده شد.");
+        }
+
+        // ابزارهای کمکی UI
+        function toggleMobileMenu() {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastMessage").textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add("hidden"), 3800);
+        }
+
+        // میانبر کیبورد برای ورود سریع ادمین (Alt + A)
+        document.addEventListener("keydown", (e) => {
+            if (e.altKey && (e.key === "a" || e.key === "A" || e.key === "ش")) {
+                e.preventDefault();
+                handleAdminTrigger();
+            }
+        });
+
+        // راه‌اندازی اولیه
+        window.addEventListener("DOMContentLoaded", () => {
+            renderSite();
+            setupBeforeAfterEvents();
+        });
+    </script>
+</body>
+</html>
